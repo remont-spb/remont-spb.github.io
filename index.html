@@ -488,6 +488,37 @@ main > .current-work{background:var(--grad-navy)}
 .current-work .section-heading :is(h2,p,.eyebrow),.current-work .work-status{color:#faf7f2}
 .current-work :is(.work-card,.current-work-empty,.work-visit){background:var(--sand-canvas);border-color:var(--line)}
 .current-work .work-gallery{border-color:var(--line)}
+:root{--sand-card:#fffcf8;--sand-edge:#d1c0ad;--sand-deep:#122438;--sand-highlight:#8acaff}
+.topbar,.footer,main > :not(.hero){
+  --paper:#fff;
+  --line:var(--sand-edge);
+  --grad-paper:linear-gradient(135deg,var(--sand-card),#f8f0e5);
+}
+main > :not(.hero){accent-color:var(--sand-blue)}
+main > .pricing,main > .materials-service,main > .choice-section{
+  background:linear-gradient(130deg,var(--sand-canvas),var(--sand-surface));
+}
+main > .trust{background:#ebdecc}
+main > .photo-estimate,main > .extra-services{background:var(--sand-canvas)}
+#main .estimate,#main .extra-service,#main .condition,#main .guarantee,#main .regions,#main .suitable{
+  background:var(--grad-paper);
+  border-color:var(--line);
+}
+#main .condition.accent{background:var(--sand-surface)}
+#main .estimate-result{border-color:var(--line)}
+#main .materials-request{border-color:var(--line)}
+main > .current-work,main > .contacts{background:linear-gradient(135deg,var(--sand-deep),#233e58)}
+#main .contacts :is(h2,h3,p,li,.hours){color:#f5f0e8}
+#main .contacts :is(.eyebrow,.text-link,.messengers a){color:var(--sand-highlight)}
+#main .contacts :is(.text-link,.messengers a){border-color:#8acaff80}
+#main .contacts .phone-list a{color:#fff;background:linear-gradient(120deg,#284f80,var(--sand-blue))}
+#main > :not(.hero) :is(.mini-icon,.circle,.step-number){
+  color:#fff;
+  background:linear-gradient(145deg,#172e46,#2f609b);
+  border-color:#172e46;
+  box-shadow:inset 0 1px 0 #ffffff38;
+}
+#main > :not(.hero) :is(.mini-icon,.circle) svg[stroke]{stroke:currentColor;stroke-width:2}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@700&amp;display=swap">
 <style id="renovation-hero">
