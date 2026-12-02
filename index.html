@@ -489,6 +489,22 @@ main > .current-work{background:var(--grad-navy)}
 .current-work :is(.work-card,.current-work-empty,.work-visit){background:var(--sand-canvas);border-color:var(--line)}
 .current-work .work-gallery{border-color:var(--line)}
 </style>
+<style id="renovation-hero">
+.hero.dark{background:#17283e url('img/hero-renovation.jpg') center / cover no-repeat;color:#fff}
+.hero:after,.hero:before,.hero .brand-motto:before,.hero .brand-motto:after{content:none}
+.hero .hero-grid{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(600px,56vw,850px)}
+.hero .hero-copy{align-self:flex-start;width:100%;padding:54px 0 0}
+.hero .hero-copy .eyebrow,.hero .hero-desc,.hero .hero-note,.hero .brand-motto{color:#fff}
+.hero .hero-copy h1{color:#fff;font-size:clamp(36px,4vw,66px);font-weight:800}
+.hero .hero-copy h1 span{color:#8acaff}
+.hero .hero-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px}
+.hero .hero-actions .btn{min-width:0;min-height:50px;justify-content:center}
+.hero .hero-actions .btn-primary{background:#2f609b;color:white}
+.hero .hero-actions .btn-light{background:#faf7f2;color:#17283e}
+.hero .brand-motto{margin:30px 0 44px;text-transform:none;letter-spacing:normal;text-align:left}
+@media(max-width:1100px){.hero.dark{background-image:linear-gradient(90deg,#17283ed9,transparent),url('img/hero-renovation.jpg')}}
+@media(max-width:600px){.hero.dark{background-image:linear-gradient(#17283ec9,#17283ef2),url('img/hero-renovation.jpg');background-position:62% center}.hero .hero-grid{min-height:0}.hero .hero-actions .btn{width:100%}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -512,7 +528,7 @@ main > .current-work{background:var(--grad-navy)}
 <main id="main">
 <section class="hero dark" aria-labelledby="hero-title"><div class="wrap hero-grid">
 <div class="hero-copy"><div class="eyebrow">Ремонт квартир и домов</div><h1 id="hero-title">Ваш дом.<br>Понятный ремонт.<br><span>Честный подход.</span></h1><p class="hero-desc">По дизайн-проекту, фото или видео — с помощью обученного ИИ. Предварительный расчёт проверит специалист.</p><div class="hero-actions"><a class="btn btn-primary cta-strong" href="#svyaz" data-bot-choice aria-haspopup="dialog" aria-controls="bot-choice">Получить смету сейчас <span class="arrow" aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="btn btn-light cta-strong" href="#svyaz">Записаться на бесплатный замер</a></div><div class="hero-note">Без предоплаты · С гарантией на все виды работ</div></div>
-<div class="hero-media"><img src="img/logo-emblem-480.png" alt="Фирменная эмблема Честный ремонт: дом и защитный щит" width="480" height="480" fetchpriority="high"></div>
+
 <div class="brand-motto">Прозрачность. Доверие. Технологии.</div>
 </div></section>
 <div class="trust" id="kratko-o-nas"><div class="wrap trust-row">
