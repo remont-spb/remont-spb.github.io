@@ -456,7 +456,40 @@ body:has(.phone-choice[open]){overflow:hidden}
 .album-overlay-hint,.album-overlay-count{position:absolute;bottom:10px;color:white;background:transparent;font:500 12px/1.3 Manrope,sans-serif;text-shadow:0 1px 3px #000,0 0 2px #000;pointer-events:none}
 .album-overlay-hint{left:12px}.album-overlay-count{right:12px;font-variant-numeric:tabular-nums}
 .album-stage:has(.work-video video:focus-visible) .album-overlay-hint,.album-stage:has(.work-video video:focus-visible) .album-overlay-count{visibility:hidden}
-</style></head>
+</style><style id="warm-palette">
+:root {
+  --sand-canvas:#faf7f2;
+  --sand-surface:#f0e7db;
+  --sand-ink:#282726;
+  --sand-navy:#17283e;
+  --sand-blue:#2f609b;
+}
+body{background:var(--sand-canvas)}
+.topbar,.footer,main > :not(.hero){
+  --navy:var(--sand-navy);
+  --ink:var(--sand-ink);
+  --muted:#56504a;
+  --accent:var(--sand-blue);
+  --line:#dcd0c1;
+  --mist:var(--sand-surface);
+  --grad-blue:linear-gradient(120deg,#284f80,var(--sand-blue));
+  --grad-navy:linear-gradient(135deg,var(--sand-navy),#253b55);
+  --grad-soft:linear-gradient(125deg,var(--sand-canvas),var(--sand-surface));
+  --grad-paper:linear-gradient(125deg,#fff,var(--sand-canvas));
+  --grad-icon:linear-gradient(140deg,#284f80,#4274a5);
+  color:var(--ink);
+}
+main > .trust{background:var(--sand-surface)}
+main > .subtle,main > .extra-services,main > .photo-estimate,main > .contacts{
+  background:linear-gradient(125deg,var(--sand-canvas),var(--sand-surface));
+}
+.extra-services .extra-service{background:var(--grad-paper);border-color:var(--line)}
+main > .current-work{background:var(--grad-navy)}
+.current-work .section-heading :is(h2,p,.eyebrow),.current-work .work-status{color:#faf7f2}
+.current-work :is(.work-card,.current-work-empty,.work-visit){background:var(--sand-canvas);border-color:var(--line)}
+.current-work .work-gallery{border-color:var(--line)}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
