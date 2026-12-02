@@ -540,6 +540,41 @@ main > .current-work,main > .contacts{background:linear-gradient(135deg,var(--sa
 @media(max-width:1100px){.hero.dark{background-image:linear-gradient(90deg,#07182cf0 0%,#07182cc9 38%,transparent 78%),url('img/hero-renovation.jpg')}}
 @media(max-width:600px){.hero.dark{background-image:linear-gradient(#17283ec9,#17283ef2),url('img/hero-renovation.jpg');background-position:62% center}.hero .hero-grid{min-height:0}.hero .hero-actions .btn{width:100%}}
 </style>
+<style id="detail-refinements">
+#main .current-work .work-visit{
+  padding:clamp(22px,3vw,38px);
+  border:1px solid #ffffff45;
+  border-radius:16px;
+  background:linear-gradient(135deg,#fffdf8,#ecdfcd);
+}
+#main .photo-estimate-steps li>span{color:#fff;background:linear-gradient(145deg,#172e46,#2f609b);border-color:#172e46}
+.photo-estimate-steps li>span svg{width:20px;height:20px}
+.photo-estimate-steps .step-index{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#materials-request .materials-field[data-consent-version]:not([hidden]){
+  display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;text-align:left;
+}
+#materials-request .materials-field[data-consent-version] input[type="checkbox"]{
+  inline-size:18px !important;block-size:18px;margin:3px 0 0;padding:0;justify-self:start;
+}
+#preimushchestva .section-heading{grid-template-columns:minmax(0,1fr);gap:14px}
+#preimushchestva .section-heading p{justify-self:start;max-width:62ch}
+main > #kontakty{
+  background:radial-gradient(ellipse at 100% 0%,#dbe8f3 0%,transparent 57%),linear-gradient(145deg,#fffaf3,#e9d8c2);
+  border-color:var(--sand-edge);
+}
+#main .contacts :is(h2,h3){color:var(--sand-navy)}
+#main .contacts :is(p,li,.hours){color:#3e403e}
+#main .contacts :is(.eyebrow,.text-link,.messengers a){color:#254e78}
+#main .contacts :is(.text-link,.messengers a,.contact-write,.contact-phone){border-color:#977e65}
+.footer .up{
+  display:grid;position:fixed;right:clamp(14px,3vw,36px);bottom:max(16px,env(safe-area-inset-bottom));
+  z-index:34;width:44px;height:44px;background:linear-gradient(145deg,#fffdf8,#ecdfcd);
+  color:#17283e;border-color:#9b856d;box-shadow:0 4px 18px #17283e40;
+}
+.footer .up:hover{background:#fffdf8}
+@media(max-width:860px){.footer .up{bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media print{.footer .up{display:none}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -604,9 +639,9 @@ main > .current-work,main > .contacts{background:linear-gradient(135deg,var(--sa
 </div>
 </div>
 <ol class="photo-estimate-steps">
-<li><span>01</span><div><strong>Пришлите фото или видео</strong><p>Покажите состояние Вашей квартиры.</p></div></li>
-<li><span>02</span><div><strong>Опишите нужные работы</strong><p>Расскажите, что хотите изменить.</p></div></li>
-<li><span>03</span><div><strong>Получите предварительную оценку</strong><p>Сориентируйтесь в стоимости ремонта.</p></div></li>
+<li><span><span class="step-index">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-camera"/></svg></span><div><strong>Пришлите фото или видео</strong><p>Покажите состояние Вашей квартиры.</p></div></li>
+<li><span><span class="step-index">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-plan"/></svg></span><div><strong>Опишите нужные работы</strong><p>Расскажите, что хотите изменить.</p></div></li>
+<li><span><span class="step-index">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Получите предварительную оценку</strong><p>Сориентируйтесь в стоимости ремонта.</p></div></li>
 </ol>
 </div>
 </section>
