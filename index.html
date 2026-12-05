@@ -578,7 +578,7 @@ main > #kontakty{
 <style id="construction-contacts">
 #main > #kontakty{
   background-color:#344e63;
-  background-image:linear-gradient(90deg,#152d43a8 0%,#152d437d 28%,transparent 43%),url('img/contacts-construction.jpg');
+  background-image:linear-gradient(90deg,#152d43a8 0%,#152d437d 28%,transparent 43%),url('img/contacts-construction-hd.png');
   background-position:center;
   background-size:cover;
   background-repeat:no-repeat;
@@ -605,7 +605,7 @@ main > #kontakty{
   #main > #kontakty{background:#263e54;padding-block:0 30px}
   #main > #kontakty::before{
     content:'';display:block;aspect-ratio:2/1;
-    background:url('img/contacts-construction.jpg') center 34% / cover no-repeat;
+    background:url('img/contacts-construction-hd.png') center 34% / cover no-repeat;
   }
   #main #kontakty .contacts-grid{grid-template-columns:minmax(0,1fr);padding-top:28px}
 }
@@ -624,6 +624,27 @@ main > #kontakty{
 }
 #main #kontakty .contact-works .text-link:hover{background:#eaf4fc}
 @media(max-width:1050px){#main #kontakty .contacts-grid{grid-template-areas:'works' 'write' 'phone'}}
+</style>
+<style id="contacts-framing">
+@media(min-width:1051px){
+ #main > #kontakty{
+  padding-block:clamp(18px,3svh,28px);
+  background-color:#25465e;
+  background-position:center,right top;
+  background-size:100% 100%,min(100%,calc((100svh - 100px) * 1.777)) auto;
+ }
+ #main #kontakty .contacts-grid{gap:clamp(16px,3svh,30px)}
+ #main #kontakty .contacts-grid .eyebrow{margin-bottom:clamp(9px,2svh,19px)}
+ #main #kontakty .contacts-grid > :is(.contact-works,.contact-write,.contact-phone){padding-top:10px}
+ #main #kontakty :is(.contact-works p,.contact-write p,.contact-phone .hours){line-height:1.45;margin-top:8px}
+ #main #kontakty .contact-works .text-link{min-height:44px;padding-block:9px;margin-top:10px}
+ #main #kontakty .phone-list{gap:7px}
+ #main #kontakty .phone-list a{padding-block:8px}
+ #main #kontakty .messengers{margin-top:8px}
+}
+@media(max-width:1050px){
+ #main > #kontakty::before{aspect-ratio:16/9;background-size:contain;background-position:center}
+}
 </style>
 </head>
 <body id="top">
