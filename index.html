@@ -843,6 +843,20 @@ main > #kontakty{
   .project-navigation { position: static; justify-content: flex-end; gap: 8px; transform: none; }
 }
 </style>
+<style id="project-autoplay">
+@media (prefers-reduced-motion: no-preference) {
+  #seychas-v-rabote .album-stage > button.album-arrow:not(:disabled),
+  .project-navigation button:not(:disabled) {
+    animation: project-arrow-nudge 1.35s ease-in-out infinite;
+  }
+  .project-navigation button:first-child { --gallery-nudge: -5px; }
+  .project-navigation button:last-child { --gallery-nudge: 5px; }
+  @keyframes project-arrow-nudge {
+    0%, 60%, 100% { translate: 0; }
+    30% { translate: var(--gallery-nudge, 5px); }
+  }
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -1018,7 +1032,26 @@ main > #kontakty{
   const empty=document.getElementById('current-work-empty');
   const status=document.getElementById('current-work-status');
   if(!feed || !/^https?:$/.test(location.protocol))return;
-  let signature='', busy=false, activeProject=0;
+  let signature='', busy=false, activeProject=0, advanceSlideshow=()=>{};
+  const albums=new WeakMap();
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let inView=false, nextTick=0;
+  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;nextTick=0;},{threshold:.35}).observe(feed);
+  feed.addEventListener('pointerdown',()=>{nextTick=performance.now()+5000;});
+  setInterval(()=>{
+    if(!inView||document.hidden||reducedMotion.matches||feed.matches(':focus-within')||
+       feed.querySelector('.work-card:not([hidden]) details[open]')||
+       document.querySelector('dialog[open]')){
+      nextTick=0;
+      return;
+    }
+    const now=performance.now();
+    if(!nextTick)nextTick=now+1000;
+    if(now<nextTick)return;
+    nextTick+=1000;
+    if(nextTick<=now)nextTick=now+1000;
+    advanceSlideshow();
+  },50);
   const imageURL=value=>{
     if(typeof value!=='string'||!value.trim())return null;
     try{const url=new URL(value,location.href);return /^https?:$/.test(url.protocol)?url.href:null;}catch{return null;}
@@ -1100,6 +1133,13 @@ main > #kontakty{
               prev.disabled = index === 0;
               next.disabled = index === items.length - 1;
             }
+            const photoSlides=[...strip.children].filter(slide=>slide.matches('.album-photo'));
+            albums.set(card,()=>{
+              if(photoSlides.length<2)return;
+              const index=photoSlides.indexOf(strip.children[Math.round(strip.scrollLeft/(strip.clientWidth||1))]);
+              const slide=photoSlides[(index+1)%photoSlides.length];
+              strip.scrollTo({left:[...strip.children].indexOf(slide)*strip.clientWidth,behavior:'instant'});
+            });
             strip.addEventListener('scroll',update,{passive:true});
             const stage = element('div','album-stage');
             stage.append(strip);
@@ -1110,6 +1150,8 @@ main > #kontakty{
           }
           fragment.append(card);
         }
+        advanceSlideshow=()=>{};
+        nextTick=0;
         const cards=[...fragment.querySelectorAll('.work-card')];
         const visit=feed.closest('.current-work').querySelector('.work-visit');
         if(cards.length){
@@ -1118,11 +1160,24 @@ main > #kontakty{
           navigation.setAttribute('aria-label','Переключение проектов');
           const notice=element('span','sr-only');
           notice.setAttribute('aria-live','polite');
-          let current=Math.min(activeProject,cards.length-1);
+          let current=Math.min(activeProject,cards.length-1), elapsed=0;
+          const visited=new WeakSet();
+          advanceSlideshow=()=>{
+            elapsed++;
+            if(elapsed===3 && cards.length>1){
+              showProject((current+1)%cards.length);
+              if(visited.has(cards[current]))albums.get(cards[current])?.();
+              visited.add(cards[current]);
+            }else{
+              if(elapsed===3)elapsed=0;
+              albums.get(cards[current])?.();
+            }
+          };
           function showProject(index){
             cards[current].querySelectorAll('video').forEach(video=>video.pause());
             cards.forEach((card,i)=>{card.hidden=i!==index;});
             current=activeProject=index;
+            elapsed=0;
             if(visit)cards[index].querySelector('.work-card-body').append(visit);
             notice.textContent=cards[index].querySelector('h3').textContent;
           }
@@ -1136,6 +1191,7 @@ main > #kontakty{
             navigation.append(button);
           }
           showProject(current);
+          visited.add(cards[current]);
           fragment.prepend(navigation,notice);
         }else if(visit){
           feed.parentElement.append(visit);
