@@ -5,77 +5,51 @@
       "title": "ЖК «Образцовый квартал»\nв Санкт-Петербурге",
       "stage": "Готовый ремонт",
       "description": "Отделка комнат, лоджии и санузла. Показываем текущий вид объекта и детали выполненных работ.",
-      "image": "rodion-photo-07.jpg",
-      "alt": "Открытая дверь в коридор и отделка стены деревянными рейками",
+      "image": "img/obraztsovyi-kvartal/01.jpg",
+      "alt": "Входная дверь и деревянные рейки в прихожей",
       "photos": [
         {
-          "src": "rodion-photo-03.jpg",
-          "alt": "Фото с объекта — кадр 3"
+          "src": "img/obraztsovyi-kvartal/01.jpg",
+          "alt": "Входная дверь и деревянные рейки в прихожей"
         },
         {
-          "src": "rodion-photo-04.jpg",
-          "alt": "Фото с объекта — кадр 4"
+          "src": "img/obraztsovyi-kvartal/02.jpg",
+          "alt": "Комната с подсветкой потолка и полом ёлочкой"
         },
         {
-          "src": "rodion-photo-05.jpg",
-          "alt": "Фото с объекта — кадр 5"
+          "src": "img/obraztsovyi-kvartal/03.jpg",
+          "alt": "Раковина и зеркало с подсветкой в санузле"
         },
         {
-          "src": "rodion-photo-06.jpg",
-          "alt": "Фото с объекта — кадр 6"
+          "src": "img/obraztsovyi-kvartal/04.jpg",
+          "alt": "Ванна и душевая стойка"
         },
         {
-          "src": "rodion-photo-07.jpg",
-          "alt": "Фото с объекта — кадр 7"
+          "src": "img/obraztsovyi-kvartal/05.jpg",
+          "alt": "Стык плитки и напольного покрытия"
         },
         {
-          "src": "rodion-photo-08.jpg",
-          "alt": "Фото с объекта — кадр 8"
+          "src": "img/obraztsovyi-kvartal/06.jpg",
+          "alt": "Отделка стены и пола у окна"
         },
         {
-          "src": "rodion-photo-09.jpg",
-          "alt": "Фото с объекта — кадр 9"
+          "src": "img/obraztsovyi-kvartal/07.jpg",
+          "alt": "Фактурная отделка стены"
         },
         {
-          "src": "rodion-photo-10.jpg",
-          "alt": "Фото с объекта — кадр 10"
+          "src": "img/obraztsovyi-kvartal/08.jpg",
+          "alt": "Облицовка ниши и розетки"
         },
         {
-          "src": "rodion-photo-11.jpg",
-          "alt": "Фото с объекта — кадр 11"
+          "src": "img/obraztsovyi-kvartal/09.jpg",
+          "alt": "Фактура плитки рядом с зеркалом"
         },
         {
-          "src": "rodion-photo-12.jpg",
-          "alt": "Фото с объекта — кадр 12"
+          "src": "img/obraztsovyi-kvartal/10.jpg",
+          "alt": "Готовый ремонт в ЖК «Образцовый квартал»"
         }
       ],
-      "videos": [
-        {
-          "src": "rodion-video-01.mov",
-          "title": "Видео с объекта 1",
-          "poster": "rodion-video-01-poster.jpg"
-        },
-        {
-          "src": "rodion-video-02.mov",
-          "title": "Видео с объекта 2",
-          "poster": "rodion-video-02-poster.jpg"
-        },
-        {
-          "src": "rodion-video-03.mov",
-          "title": "Видео с объекта 3",
-          "poster": "rodion-video-03-poster.jpg"
-        },
-        {
-          "src": "rodion-video-04.mov",
-          "title": "Видео с объекта 4",
-          "poster": "rodion-video-04-poster.jpg"
-        },
-        {
-          "src": "rodion-video-05.mov",
-          "title": "Видео с объекта 5",
-          "poster": "rodion-video-05-poster.jpg"
-        }
-      ],
+      "videos": [],
       "startedAt": "2026-08-31"
     }
   ]

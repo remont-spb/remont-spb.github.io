@@ -989,7 +989,7 @@ main > #kontakty{
           const photos=Array.isArray(p.photos)?p.photos.filter(x=>imageURL(x.src)):[];
           const videos=Array.isArray(p.videos)?p.videos.filter(x=>imageURL(x.src)):[];
           if(photos.length||videos.length){
-            const details=element('details','work-gallery');const toggle=element('summary','',`Смотреть фото и видео · ${photos.length} фото / ${videos.length} видео`);details.append(toggle);
+            const details=element('details','work-gallery');const toggle=element('summary','',`Смотреть ${photos.length && videos.length ? 'фото и видео' : photos.length ? 'фото' : 'видео'} · ${[photos.length && `${photos.length} фото`, videos.length && `${videos.length} видео`].filter(Boolean).join(' / ')}`);details.append(toggle);
             const gallery=element('div','work-gallery-grid');
             photos.forEach((photo,i)=>{const link=element('a','work-photo');link.href=imageURL(photo.src);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',`Открыть фото ${i+1} в полном размере`);const image=element('img');image.src=imageURL(photo.src);image.alt=photo.alt||`Фото ${i+1}`;image.loading='lazy';image.width=960;image.height=1280;link.append(image);gallery.append(link);});
             if(videos.length){const heading=element('h4','work-videos-title','Видео с объекта');gallery.append(heading);}
