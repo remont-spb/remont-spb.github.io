@@ -1035,6 +1035,7 @@ main > #kontakty{
   let signature='', busy=false, activeProject=0, advanceSlideshow=()=>{};
   const albums=new WeakMap();
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const photoDuration=1500, photosPerProject=2;
   let inView=false, nextTick=0;
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;nextTick=0;},{threshold:.35}).observe(feed);
   feed.addEventListener('pointerdown',()=>{nextTick=performance.now()+5000;});
@@ -1046,10 +1047,10 @@ main > #kontakty{
       return;
     }
     const now=performance.now();
-    if(!nextTick)nextTick=now+1000;
+    if(!nextTick)nextTick=now+photoDuration;
     if(now<nextTick)return;
-    nextTick+=1000;
-    if(nextTick<=now)nextTick=now+1000;
+    nextTick+=photoDuration;
+    if(nextTick<=now)nextTick=now+photoDuration;
     advanceSlideshow();
   },50);
   const imageURL=value=>{
@@ -1164,12 +1165,12 @@ main > #kontakty{
           const visited=new WeakSet();
           advanceSlideshow=()=>{
             elapsed++;
-            if(elapsed===3 && cards.length>1){
+            if(elapsed===photosPerProject && cards.length>1){
               showProject((current+1)%cards.length);
               if(visited.has(cards[current]))albums.get(cards[current])?.();
               visited.add(cards[current]);
             }else{
-              if(elapsed===3)elapsed=0;
+              if(elapsed===photosPerProject)elapsed=0;
               albums.get(cards[current])?.();
             }
           };
