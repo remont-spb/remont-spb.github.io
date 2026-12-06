@@ -644,7 +644,13 @@ main > #kontakty{
  #main #kontakty .messengers{margin-top:8px}
 }
 @media(max-width:1050px){
- #main > #kontakty::before{aspect-ratio:16/9;background-size:contain;background-position:center}
+ #main > #kontakty{background:#263e54;isolation:isolate}
+ #main > #kontakty::before{
+   position:absolute;inset:0 0 auto;height:clamp(215px,70vw,510px);aspect-ratio:auto;
+   background-image:linear-gradient(to bottom,transparent 48%,#263e54 100%),url('img/contacts-original-face.png');
+   background-size:cover;background-position:center,83% top;z-index:-1;
+ }
+ #main #kontakty .contacts-grid{padding-top:clamp(170px,56vw,420px)}
 }
 </style>
 </head>
