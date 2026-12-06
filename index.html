@@ -714,7 +714,7 @@ main > #kontakty{
  #main > #seychas-v-rabote{align-content:start;padding-block:clamp(18px,3svh,28px)}
  #main .current-work .section-heading{grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:start;gap:clamp(20px,1.5vw,30px)}
  #main .current-work .section-heading .eyebrow{margin-bottom:clamp(10px,2svh,20px)}
- #main .current-work .album-stage .album-strip :is(img,video){height:clamp(260px,52svh,560px)}
+ #main .current-work .album-stage .album-strip :is(img,video){height:clamp(320px,70svh,760px)}
  #main .current-work .section-heading .work-visit{
   grid-template-columns:minmax(0,1fr) minmax(0,44%);
   align-items:center;gap:14px;padding:12px 16px;
@@ -722,6 +722,13 @@ main > #kontakty{
  #main .current-work .section-heading .work-visit h3{font-size:clamp(16px,1.35vw,21px);line-height:1.2}
  #main .current-work .section-heading .work-visit p{line-height:1.35}
  #main .current-work .section-heading .work-visit .btn{width:100%;justify-content:center;line-height:1.3;padding-inline:10px}
+}
+</style>
+<style id="work-gallery-placement">
+#main .current-work .work-card-body .work-gallery{padding:0;margin-top:clamp(20px,3vh,34px)}
+#main .current-work .work-card-body .work-gallery summary{width:auto;margin:0}
+@media(min-width:761px){
+ #main .current-work .work-card-body .work-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -943,7 +950,7 @@ main > #kontakty{
             photos.forEach((photo,i)=>{const link=element('a','work-photo');link.href=imageURL(photo.src);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',`Открыть фото ${i+1} в полном размере`);const image=element('img');image.src=imageURL(photo.src);image.alt=photo.alt||`Фото ${i+1}`;image.loading='lazy';image.width=960;image.height=1280;link.append(image);gallery.append(link);});
             if(videos.length){const heading=element('h4','work-videos-title','Видео с объекта');gallery.append(heading);}
             videos.forEach((video,i)=>{const figure=element('figure','work-video');const player=element('video');player.controls=true;player.playsInline=true;player.preload='none';player.src=imageURL(video.src);if(imageURL(video.poster))player.poster=imageURL(video.poster);player.setAttribute('aria-label',video.title||`Видео ${i+1}`);const fallback=element('a','', 'Открыть видео');fallback.href=player.src;player.append(fallback);figure.append(player,element('figcaption','',video.title||`Видео ${i+1}`));gallery.append(figure);});
-            details.addEventListener('toggle',()=>{if(!details.open)details.querySelectorAll('video').forEach(v=>v.pause());});details.append(gallery);card.append(details);const album = element('div','album-preview');
+            details.addEventListener('toggle',()=>{if(!details.open)details.querySelectorAll('video').forEach(v=>v.pause());});details.append(gallery);body.append(details);const album = element('div','album-preview');
             const strip = element('div','album-strip');
             strip.setAttribute('aria-label','Фото и видео объекта');
             strip.tabIndex = 0;
