@@ -761,6 +761,20 @@ main > #kontakty{
  #main > section:not(.hero):not(.contacts){min-height:calc(100svh - 67px)}
 }
 </style>
+<style id="gallery-arrow-hints">
+#seychas-v-rabote .album-overlay-count{display:none}
+#seychas-v-rabote .album-stage > button.album-arrow{
+  background:transparent;border:0;border-radius:0;
+  filter:drop-shadow(0 1px 2px #000) drop-shadow(0 1px 4px #000);
+}
+#seychas-v-rabote .album-stage > button.album-arrow::before{width:20px;height:24px}
+@media(prefers-reduced-motion:no-preference){
+ #seychas-v-rabote .album-stage > button.album-arrow:not(:disabled){animation:gallery-direction 1.15s ease-in-out 3}
+ #seychas-v-rabote .album-stage > button.album-arrow:first-of-type{--gallery-nudge:-5px}
+ #seychas-v-rabote .album-stage > button.album-arrow:last-of-type{--gallery-nudge:5px}
+}
+@keyframes gallery-direction{50%{translate:var(--gallery-nudge,0) 0}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
