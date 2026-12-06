@@ -1029,8 +1029,8 @@ main > #kontakty{
             const details=element('details','work-gallery');const toggle=element('summary');
             const label=element('span','work-gallery-label',photos.length && videos.length ? 'Смотреть фото и видео' : photos.length ? 'Смотреть фото' : 'Смотреть видео');
             const photoLabel=new Intl.PluralRules('ru').select(photos.length);
-            const count=[photos.length && `${photos.length} ${photoLabel === 'one' ? 'фотография' : photoLabel === 'few' ? 'фотографии' : 'фотографий'}`, videos.length && `${videos.length} видео`].filter(Boolean).join(' / ');
-            label.append(element('small','',count));
+            const mediaCount=[photos.length && `${photos.length} ${photoLabel === 'one' ? 'фотография' : photoLabel === 'few' ? 'фотографии' : 'фотографий'}`, videos.length && `${videos.length} видео`].filter(Boolean).join(' / ');
+            label.append(element('small','',mediaCount));
             toggle.append(label);
             details.append(toggle);
             const gallery=element('div','work-gallery-grid');
