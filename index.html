@@ -653,6 +653,19 @@ main > #kontakty{
  #main #kontakty .contacts-grid{padding-top:clamp(170px,56vw,420px)}
 }
 </style>
+<style id="hero-fit-screen">
+@media(min-width:1101px){
+ .hero.dark{background-position:center,right center;background-size:100% 100%,contain}
+ .hero .hero-grid{min-height:calc(100svh - 88px)}
+ .hero .hero-copy{padding-top:clamp(18px,4svh,46px)}
+ .hero .hero-location,.hero .hero-copy .eyebrow{margin-bottom:clamp(12px,2.6svh,28px)}
+ .hero .hero-copy h1{font-size:clamp(32px,min(4vw,7.2svh),66px)}
+ .hero .hero-desc{margin-block:clamp(12px,2.2svh,24px)}
+ .hero .hero-actions .btn{min-height:44px;padding-block:9px}
+ .hero .hero-note{margin-top:12px}
+ .hero .brand-motto{margin:14px 0 clamp(12px,2.5svh,26px)}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
