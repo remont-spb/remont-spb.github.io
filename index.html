@@ -857,6 +857,23 @@ main > #kontakty{
   }
 }
 </style>
+<style id="project-text-alignment">
+#current-work-feed .work-card-body > h3 {
+  min-block-size: 2lh;
+}
+#current-work-feed .work-card-body > .work-timing {
+  min-block-size: 1lh;
+}
+#current-work-feed .work-card-body > p {
+  min-block-size: 2lh;
+}
+@media (max-width: 1300px) {
+  #current-work-feed .work-card-body > p { min-block-size: 3lh; }
+}
+@media (max-width: 450px) {
+  #current-work-feed .work-card-body > p { min-block-size: 4lh; }
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -1083,6 +1100,11 @@ main > #kontakty{
             let days=0;
             for(let day=start;day<end;day+=86400000){const weekday=new Date(day).getUTCDay();if(weekday!==0&&weekday!==6)days++;}
             if(Number.isFinite(days)&&days>=0){const timing=element('div','work-timing');const started=element('time','', 'Начали '+new Date(start).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}));started.dateTime=p.startedAt;timing.append(started);timing.append(element('strong','', 'Рабочих дней: '+days));body.append(timing);}
+          }
+          if(!body.querySelector('.work-timing')){
+            const timingSpace=element('div','work-timing');
+            timingSpace.setAttribute('aria-hidden','true');
+            body.append(timingSpace);
           }
           if(typeof p.description==='string')body.append(element('p','',p.description));
           const date=new Date(p.updatedAt);
