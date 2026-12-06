@@ -701,6 +701,16 @@ main > #kontakty{
  #vybor-resheniy .brief-personal{margin-top:14px}
 }
 </style>
+<style id="work-layout-refinement">
+#main .current-work .section-heading{align-items:center}
+#main .current-work .section-heading .work-visit{
+  margin:0;display:grid;justify-items:start;gap:12px;padding:clamp(14px,2vw,26px);
+}
+#main .current-work .work-visit p{justify-self:start;max-width:none;font-size:14px;color:var(--muted)}
+#main .current-work .section-heading .work-visit h3{font-size:clamp(17px,1.6vw,23px);color:var(--navy);margin-bottom:5px}
+#main .current-work .work-visit .btn{max-width:100%;min-height:44px;padding-block:9px}
+#main .current-work .work-gallery summary{width:fit-content;max-width:100%;margin-inline:auto}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -737,10 +747,10 @@ main > #kontakty{
 <section class="section subtle pricing" id="ceny"><div class="wrap"><div class="pricing-grid"><div><div class="eyebrow">Стоимость ремонта</div><h2>Понятный бюджет.<br>Осознанный выбор.</h2><p class="price-start-label">Исходный ориентир стоимости работ</p><div class="price-big"><small>от</small> 15 000 ₽ <small>за м²</small></div><p class="price-disclaimer">Материалы оплачиваются отдельно. Это стартовый ориентир, а не стоимость выбранной комплектации. Состояние объекта, состав работ и дополнительные функции учитываем в подробной смете.</p><ul class="price-includes"><li>Замер и подробная смета — бесплатно</li><li>Цена фиксируется в договоре</li><li>Дополнительные работы — по согласованию</li></ul></div><div class="estimate"><h3>Первый ориентир по площади</h3><p class="estimate-intro">Начальная стоимость работ. Выбранные решения рассчитываем отдельно по смете.</p><div class="slider-heading"><label for="area">Площадь квартиры или дома</label><span class="area-value"><output id="area-value" for="area">50</output> <small>м²</small></span></div><input type="range" id="area" min="20" max="200" value="50" step="1" aria-describedby="estimate-note"><div class="range-marks"><span>20 м²</span><span>200 м²</span></div><div class="estimate-result"><span>Ориентировочная стоимость работ</span><output id="estimate-total" for="area" aria-live="polite">от 750 000 ₽</output></div><p class="disclaimer" id="estimate-note">Это предварительный ориентир, а не смета. Он не рассчитывает выбранные решения, материалы, особенности объекта и индивидуальные работы.</p><a class="btn btn-primary cta-strong" href="#svyaz">Записаться на бесплатный замер <span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="btn btn-light cta-strong cta-design" href="#svyaz"><span class="cta-label">Рассчитать смету<span class="cta-sublabel">по дизайн-проекту</span></span><span class="cta-arrow" aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><noscript><p class="disclaimer">Интерактивный расчёт доступен при включённом JavaScript. Пример выше — для 50 м².</p></noscript></div></div></div></section>
 
 <section class="section current-work" id="seychas-v-rabote" aria-labelledby="current-work-title"><div class="wrap">
-  <div class="section-heading"><div><div class="eyebrow">Дневник ремонта</div><h2 id="current-work-title">Сейчас в работе</h2></div><p>Реальные объекты, этапы ремонта и фотографии с площадки.</p></div>
+  <div class="section-heading"><div><div class="eyebrow">Дневник ремонта</div><h2 id="current-work-title">Сейчас в работе</h2></div><div class="work-visit"><div><h3>Хотите увидеть ремонт вживую?</h3><p>Согласуем показ одного из объектов в работе рядом с Вами.</p></div><a class="btn btn-primary" href="#svyaz" data-bot-choice data-visit-choice aria-haspopup="dialog" aria-controls="bot-choice">Записаться на просмотр объекта <svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
   <div id="current-work-feed" class="current-work-grid"></div>
   <div id="current-work-empty" class="current-work-empty"><span class="circle" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-camera"/></svg></span><h3>Готовим первые фотоотчёты</h3><p>А пока Вы можете запросить фотографии текущих работ у нашей команды.</p><a class="btn btn-primary cta-strong" href="https://t.me/SmetaDarom_Bot" target="_blank" rel="noopener noreferrer">Запросить фото объектов <span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div>
-  <p id="current-work-status" class="work-status" role="status"></p><div class="work-visit"><div><h3>Хотите увидеть ремонт вживую?</h3><p>Согласуем показ одного из объектов в работе рядом с Вами.</p></div><a class="btn btn-primary" href="#svyaz" data-bot-choice data-visit-choice aria-haspopup="dialog" aria-controls="bot-choice">Записаться на просмотр объекта <svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+  <p id="current-work-status" class="work-status" role="status"></p>
 </div></section>
 <section class="section photo-estimate" id="ocenka-po-foto" aria-labelledby="photo-estimate-title">
 <div class="wrap">
