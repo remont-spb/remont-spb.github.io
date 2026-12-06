@@ -726,7 +726,39 @@ main > #kontakty{
 </style>
 <style id="work-gallery-placement">
 #main .current-work .work-card-body .work-gallery{padding:0;margin-top:clamp(20px,3vh,34px)}
-#main .current-work .work-card-body .work-gallery summary{width:auto;margin:0}
+#main .current-work .work-card-body .work-gallery > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 16px;
+  border-radius: 7px;
+  list-style: none;
+  background: var(--grad-blue);
+  color: var(--paper);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.work-gallery > summary::-webkit-details-marker { display: none; }
+#main .current-work .work-gallery > summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#main .current-work .work-gallery[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#main .current-work .work-gallery > summary:hover {
+  box-shadow: 0 4px 12px #08376240;
+}
 @media(min-width:761px){
  #main .current-work .work-card-body .work-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
