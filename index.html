@@ -666,6 +666,41 @@ main > #kontakty{
  .hero .brand-motto{margin:14px 0 clamp(12px,2.5svh,26px)}
 }
 </style>
+<style id="desktop-section-fit">
+@media(min-width:1101px){
+ #main > section:not(.hero):not(.contacts){
+  min-height:calc(100svh - 88px);padding-block:clamp(20px,4svh,42px);
+  display:grid;align-content:center;grid-template-columns:minmax(0,1fr);
+ }
+ #main > section:not(.hero):not(.contacts) > .wrap{width:100%}
+ #main > section:not(.hero):not(.contacts) :is(.section-heading,.eyebrow){margin-bottom:clamp(12px,2.5svh,25px)}
+ #main > section:not(.hero):not(.contacts) h2{font-size:clamp(26px,min(3.2vw,5.4svh),46px)}
+ #main .photo-estimate-steps{margin-top:24px;padding-top:18px}
+ #main .album-stage .album-strip :is(img,video){height:clamp(210px,39svh,390px)}
+ #main .current-work .work-visit{margin-top:18px;padding:clamp(16px,2.5svh,26px)}
+ #main .about-content{padding-top:26px}
+ #main .guarantee{min-height:0;padding:26px}
+ #main .adv-list li{padding-block:14px}
+ #main .extra-services-grid,#main .condition-grid{margin-top:20px}
+ #main .extra-service,#main .condition{padding:22px}
+ #main .faq,#main .process{margin-top:24px}
+ #main .faq{padding-top:20px}
+ #main .faq-list details{padding-block:8px}
+ #raschet-materialov > .wrap{
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  grid-template-rows:repeat(4,auto) 1fr;column-gap:clamp(28px,5vw,74px);align-items:start
+ }
+ #raschet-materialov > .wrap > :is(.eyebrow,h2,.materials-lead,.materials-entry){grid-column:1}
+ #raschet-materialov .materials-request-layout{grid-column:2;grid-row:1 / span 5;margin:0}
+ #raschet-materialov .materials-form{padding:clamp(16px,2.5svh,26px)}
+ #raschet-materialov .materials-field{margin-block:10px;gap:5px}
+ #raschet-materialov .materials-type-options{margin-top:6px}
+ #raschet-materialov .materials-drop{padding:12px}
+ #raschet-materialov .materials-note{margin-top:10px}
+ #vybor-resheniy .brief-lead,#vybor-resheniy .brief-group{margin-bottom:16px}
+ #vybor-resheniy .brief-personal{margin-top:14px}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
