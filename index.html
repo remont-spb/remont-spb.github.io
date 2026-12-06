@@ -743,6 +743,23 @@ main > #kontakty{
  #main .current-work .wrap > .work-visit h3{font-size:clamp(16px,1.4vw,22px);margin-bottom:4px}
 }
 </style>
+<style id="work-card-final-position">
+#main .current-work .work-card-body h3{margin-bottom:8px}
+#main .current-work .work-card-body .work-timing{margin-top:0}
+#main .current-work .work-card-body .work-gallery{margin-top:14px;margin-bottom:14px}
+#main .current-work .work-card-body .work-visit{margin-top:20px;padding:14px;display:flex;flex-wrap:wrap;gap:12px}
+#main .current-work .work-card-body .work-visit h3{font-size:17px;margin:0 0 5px}
+#main .current-work .work-card-body .work-visit p{font-size:14px}
+#main .current-work .work-card-body .work-visit .btn{width:auto;max-width:100%;min-height:44px;padding:9px 14px}
+@media(min-width:1101px){
+ .header .header-inner{height:66px}
+ .header .nav a{padding-block:7px}
+ .header .brand img{width:40px;height:40px}
+ html{scroll-padding-top:76px}
+ .hero .hero-grid{min-height:calc(100svh - 67px)}
+ #main > section:not(.hero):not(.contacts){min-height:calc(100svh - 67px)}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -962,7 +979,7 @@ main > #kontakty{
             photos.forEach((photo,i)=>{const link=element('a','work-photo');link.href=imageURL(photo.src);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',`Открыть фото ${i+1} в полном размере`);const image=element('img');image.src=imageURL(photo.src);image.alt=photo.alt||`Фото ${i+1}`;image.loading='lazy';image.width=960;image.height=1280;link.append(image);gallery.append(link);});
             if(videos.length){const heading=element('h4','work-videos-title','Видео с объекта');gallery.append(heading);}
             videos.forEach((video,i)=>{const figure=element('figure','work-video');const player=element('video');player.controls=true;player.playsInline=true;player.preload='none';player.src=imageURL(video.src);if(imageURL(video.poster))player.poster=imageURL(video.poster);player.setAttribute('aria-label',video.title||`Видео ${i+1}`);const fallback=element('a','', 'Открыть видео');fallback.href=player.src;player.append(fallback);figure.append(player,element('figcaption','',video.title||`Видео ${i+1}`));gallery.append(figure);});
-            details.addEventListener('toggle',()=>{if(!details.open)details.querySelectorAll('video').forEach(v=>v.pause());});details.append(gallery);body.append(details);const album = element('div','album-preview');
+            details.addEventListener('toggle',()=>{if(!details.open)details.querySelectorAll('video').forEach(v=>v.pause());});details.append(gallery);const description=body.querySelector('p');if(description)description.before(details);else body.append(details);const album = element('div','album-preview');
             const strip = element('div','album-strip');
             strip.setAttribute('aria-label','Фото и видео объекта');
             strip.tabIndex = 0;
@@ -1004,7 +1021,7 @@ main > #kontakty{
           }
           fragment.append(card);
         }
-        feed.replaceChildren(fragment);empty.hidden=projects.length>0;signature=next;
+        const visit=feed.closest('.current-work').querySelector('.work-visit');const destination=fragment.querySelector('.work-card-body') || feed.parentElement;if(visit)destination.append(visit);feed.replaceChildren(fragment);empty.hidden=projects.length>0;signature=next;
       }
       status.textContent='';
     }catch{if(feed.children.length)status.textContent='Новые обновления временно недоступны. Показаны последние загруженные фотоотчёты.';}
