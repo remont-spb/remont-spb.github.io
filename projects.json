@@ -5,24 +5,20 @@
       "title": "ЖК «Образцовый квартал»\nв Санкт-Петербурге",
       "stage": "Готовый ремонт",
       "description": "Отделка комнат, лоджии и санузла. Показываем текущий вид объекта и детали выполненных работ.",
-      "image": "img/obraztsovyi-kvartal/10.jpg",
-      "alt": "Готовый ремонт в ЖК «Образцовый квартал»",
+      "image": "img/obraztsovyi-kvartal/01.jpg",
+      "alt": "Входная дверь и деревянные рейки в прихожей",
       "photos": [
-        {
-          "src": "img/obraztsovyi-kvartal/10.jpg",
-          "alt": "Готовый ремонт в ЖК «Образцовый квартал»"
-        },
         {
           "src": "img/obraztsovyi-kvartal/01.jpg",
           "alt": "Входная дверь и деревянные рейки в прихожей"
         },
         {
-          "src": "img/obraztsovyi-kvartal/05.jpg",
-          "alt": "Стык плитки и напольного покрытия"
-        },
-        {
           "src": "img/obraztsovyi-kvartal/03.jpg",
           "alt": "Раковина и зеркало с подсветкой в санузле"
+        },
+        {
+          "src": "img/obraztsovyi-kvartal/10.jpg",
+          "alt": "Готовый ремонт в ЖК «Образцовый квартал»"
         },
         {
           "src": "img/obraztsovyi-kvartal/08.jpg",
@@ -31,6 +27,10 @@
         {
           "src": "img/obraztsovyi-kvartal/09.jpg",
           "alt": "Фактура плитки рядом с зеркалом"
+        },
+        {
+          "src": "img/obraztsovyi-kvartal/05.jpg",
+          "alt": "Стык плитки и напольного покрытия"
         },
         {
           "src": "img/obraztsovyi-kvartal/04.jpg",
