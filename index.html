@@ -746,8 +746,8 @@ main > #kontakty{
 <style id="work-card-final-position">
 #main .current-work .work-card-body h3{margin-bottom:8px}
 #main .current-work .work-card-body .work-timing{margin-top:0}
-#main .current-work .work-card-body .work-gallery{margin-top:14px;margin-bottom:14px}
-#main .current-work .work-card-body .work-visit{position:relative;margin-top:36px;padding:14px;display:flex;flex-wrap:wrap;gap:12px}
+#main .current-work .work-card-body .work-gallery{margin-top:14px;margin-bottom:14px;border-top:0}
+#main .current-work .work-card-body .work-visit{position:relative;margin-top:clamp(44px,9svh,86px);padding:14px;display:flex;flex-wrap:wrap;gap:12px}
 #main .current-work .work-card-body .work-visit::before{content:"";position:absolute;inset:-17px 0 auto;border-top:1px solid var(--line)}
 #main .current-work .work-card-body .work-visit h3{font-size:17px;margin:0 0 5px}
 #main .current-work .work-card-body .work-visit p{font-size:14px}
@@ -980,7 +980,7 @@ main > #kontakty{
             photos.forEach((photo,i)=>{const link=element('a','work-photo');link.href=imageURL(photo.src);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',`Открыть фото ${i+1} в полном размере`);const image=element('img');image.src=imageURL(photo.src);image.alt=photo.alt||`Фото ${i+1}`;image.loading='lazy';image.width=960;image.height=1280;link.append(image);gallery.append(link);});
             if(videos.length){const heading=element('h4','work-videos-title','Видео с объекта');gallery.append(heading);}
             videos.forEach((video,i)=>{const figure=element('figure','work-video');const player=element('video');player.controls=true;player.playsInline=true;player.preload='none';player.src=imageURL(video.src);if(imageURL(video.poster))player.poster=imageURL(video.poster);player.setAttribute('aria-label',video.title||`Видео ${i+1}`);const fallback=element('a','', 'Открыть видео');fallback.href=player.src;player.append(fallback);figure.append(player,element('figcaption','',video.title||`Видео ${i+1}`));gallery.append(figure);});
-            details.addEventListener('toggle',()=>{if(!details.open)details.querySelectorAll('video').forEach(v=>v.pause());});details.append(gallery);const description=body.querySelector('p');if(description)description.before(details);else body.append(details);const album = element('div','album-preview');
+            details.addEventListener('toggle',()=>{if(!details.open)details.querySelectorAll('video').forEach(v=>v.pause());});details.append(gallery);body.append(details);const album = element('div','album-preview');
             const strip = element('div','album-strip');
             strip.setAttribute('aria-label','Фото и видео объекта');
             strip.tabIndex = 0;
