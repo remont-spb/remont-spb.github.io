@@ -812,7 +812,38 @@ main > #kontakty{
 }
 @keyframes gallery-direction{50%{translate:var(--gallery-nudge,0) 0}}
 </style>
-<style id="project-title-lines">#seychas-v-rabote .work-card-body > h3{white-space:pre-line}</style></head>
+<style id="project-title-lines">#seychas-v-rabote .work-card-body > h3{white-space:pre-line}</style><style id="project-navigation">
+#current-work-feed { position: relative; grid-template-columns: minmax(0, 1fr); }
+#current-work-feed .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#current-work-feed .work-card[hidden] { display: none; }
+.project-navigation {
+  position: absolute;
+  inset: 50% -48px auto;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.project-navigation button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  pointer-events: auto;
+}
+.project-navigation button:disabled { opacity: .45; cursor: default; }
+.project-navigation button:hover:not(:disabled) { color: var(--sky); }
+.project-navigation svg { width: 30px; height: 30px; }
+.project-navigation button:first-child svg { transform: scaleX(-1); }
+@media (max-width: 1100px) {
+  .project-navigation { position: static; justify-content: flex-end; gap: 8px; transform: none; }
+}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -987,7 +1018,7 @@ main > #kontakty{
   const empty=document.getElementById('current-work-empty');
   const status=document.getElementById('current-work-status');
   if(!feed || !/^https?:$/.test(location.protocol))return;
-  let signature='', busy=false;
+  let signature='', busy=false, activeProject=0;
   const imageURL=value=>{
     if(typeof value!=='string'||!value.trim())return null;
     try{const url=new URL(value,location.href);return /^https?:$/.test(url.protocol)?url.href:null;}catch{return null;}
@@ -1079,7 +1110,39 @@ main > #kontakty{
           }
           fragment.append(card);
         }
-        const visit=feed.closest('.current-work').querySelector('.work-visit');const destination=fragment.querySelector('.work-card-body') || feed.parentElement;if(visit)destination.append(visit);feed.replaceChildren(fragment);empty.hidden=projects.length>0;signature=next;
+        const cards=[...fragment.querySelectorAll('.work-card')];
+        const visit=feed.closest('.current-work').querySelector('.work-visit');
+        if(cards.length){
+          const navigation=element('div','project-navigation');
+          navigation.setAttribute('role','group');
+          navigation.setAttribute('aria-label','Переключение проектов');
+          const notice=element('span','sr-only');
+          notice.setAttribute('aria-live','polite');
+          let current=Math.min(activeProject,cards.length-1);
+          function showProject(index){
+            cards[current].querySelectorAll('video').forEach(video=>video.pause());
+            cards.forEach((card,i)=>{card.hidden=i!==index;});
+            current=activeProject=index;
+            if(visit)cards[index].querySelector('.work-card-body').append(visit);
+            notice.textContent=cards[index].querySelector('h3').textContent;
+          }
+          for(const [step,label] of [[-1,'Предыдущий проект'],[1,'Следующий проект']]){
+            const button=element('button');
+            button.type='button';
+            button.disabled=cards.length<2;
+            button.setAttribute('aria-label',label);
+            button.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke-width="3.5" aria-hidden="true"><path d="m4 6 10 10L4 26" stroke="#a9d8ef"/><path d="m15 6 10 10-10 10" stroke="currentColor"/></svg>';
+            button.addEventListener('click',()=>showProject((current+step+cards.length)%cards.length));
+            navigation.append(button);
+          }
+          showProject(current);
+          fragment.prepend(navigation,notice);
+        }else if(visit){
+          feed.parentElement.append(visit);
+        }
+        feed.replaceChildren(fragment);
+        empty.hidden=projects.length>0;
+        signature=next;
       }
       status.textContent='';
     }catch{if(feed.children.length)status.textContent='Новые обновления временно недоступны. Показаны последние загруженные фотоотчёты.';}
