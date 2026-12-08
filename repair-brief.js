@@ -74,7 +74,7 @@
         return;
       }
       if (!/^[A-Za-z0-9_-]{24,48}$/.test(result.start_token)) throw Error();
-      const base = channel === 'telegram' ? 'https://t.me/SmetaDarom_Bot?start=brief_' : 'https://max.ru/id772498824211_1_bot?start=brief_';
+      const base = channel === 'telegram' ? 'https://t.me/SmetaDarom_Bot?start=brief_' : 'https://max.ru/id772498824211_bot?start=brief_';
       const link = base + result.start_token;
       delivery.textContent = 'Пожелания сохранены на 48 часов. Нажмите «Старт» в боте. Если мессенджер не открылся: ';
       const reopen = document.createElement('a');
