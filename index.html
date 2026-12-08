@@ -880,10 +880,11 @@ main > #kontakty{
 @media (min-width: 1101px) {
   #main #preimushchestva { padding-block: clamp(16px, 3svh, 36px); }
   #main #preimushchestva .section-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-    gap: 24px;
+    display: block;
+  }
+  #main #preimushchestva .section-heading > p {
+    margin-top: clamp(8px, 1.5svh, 16px);
+    max-width: 76ch;
   }
   #preimushchestva .advantages {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
