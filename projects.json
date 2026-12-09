@@ -46,7 +46,8 @@
         }
       ],
       "videos": [],
-      "startedAt": "2026-08-31"
+      "startedAt": "2026-08-31",
+      "carouselPhotoLimit": 4
     },
     {
       "published": true,
@@ -85,7 +86,8 @@
           "alt": "Гостиная с белым диваном и подвесными светильниками"
         }
       ],
-      "videos": []
+      "videos": [],
+      "carouselPhotoLimit": 5
     }
   ]
 }

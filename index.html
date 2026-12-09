@@ -1002,7 +1002,7 @@ main > #kontakty{
   #main #seychas-v-rabote { padding-block: clamp(12px, 2svh, 24px); }
   #seychas-v-rabote #current-work-title { max-width: none; }
   #main #seychas-v-rabote .album-stage .album-strip :is(img,video) {
-    height: clamp(300px, calc(100svh - 220px), 810px);
+    height: clamp(300px, calc(100svh - 245px), 810px);
   }
   #main #seychas-v-rabote .work-card-body { padding: clamp(18px, 2.7svh, 36px); }
   #main #seychas-v-rabote .work-card-body .work-visit { margin-top: clamp(23px, 4svh, 42px); }
@@ -1020,7 +1020,23 @@ main > #kontakty{
   #main :is(#preimushchestva,#seychas-v-rabote) .section-heading .eyebrow { margin-bottom:clamp(12px,2.5svh,25px); }
   #main :is(#preimushchestva,#seychas-v-rabote) .section-heading > p { margin-top:clamp(8px,1.5svh,16px); max-width:76ch; }
 }
-</style></head>
+</style><style id="projects-short-screen">
+@media (min-width:1101px) and (max-height:850px) {
+  #main #seychas-v-rabote { padding-block: 10px; }
+  #main #seychas-v-rabote .section-heading { margin-bottom: 12px; }
+  #main #seychas-v-rabote .section-heading .eyebrow { margin-bottom: 8px; }
+  #main #seychas-v-rabote .section-heading > p { margin-top: 5px; }
+  #main #seychas-v-rabote .work-card-body { padding: 14px 20px; }
+  #main #seychas-v-rabote .work-card-body > h3 { font-size: clamp(20px, 2vw, 26px); margin-block: 8px 4px; }
+  #main #seychas-v-rabote .work-card-body > p { font-size: 15px; line-height: 1.45; }
+  #main #seychas-v-rabote .work-timing { margin-bottom: 8px; }
+  #main #seychas-v-rabote .work-card-body .work-gallery { margin-block: 8px; }
+  #main #seychas-v-rabote .work-card-body .work-gallery > summary { min-height: 46px; padding-block: 6px; }
+  #main #seychas-v-rabote .work-card-body .work-visit { margin-top: 20px; padding: 10px; gap: 8px; }
+  #main #seychas-v-rabote .work-card-body .work-visit::before { inset-block-start: -10px; }
+}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -1279,6 +1295,9 @@ main > #kontakty{
             strip.setAttribute('aria-label','Фото и видео объекта');
             strip.tabIndex = 0;
             const items = [...gallery.querySelectorAll('.work-photo,.work-video')];
+            if(Number.isInteger(p.carouselPhotoLimit) && p.carouselPhotoLimit > 0){
+              items.splice(p.carouselPhotoLimit);
+            }
             items.forEach(item => {
               const slide = item.cloneNode(true);
               if (slide.matches('.work-photo')) {
