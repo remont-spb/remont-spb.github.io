@@ -1074,24 +1074,28 @@ main > #kontakty{
 </style>
 <style id="brief-photo-banner">
 #vybor-resheniy .brief-photo-banner {
-  padding: clamp(20px,4vw,48px);
-  min-height: clamp(220px,25vw,340px);
-  margin-bottom: clamp(16px,2.4vw,30px);
-  border-radius: 12px;
-  background: linear-gradient(90deg,#f8f2e9 0%,#f8f2e9ee 33%,#f8f2e900 65%),
-              url('img/brief-renovation-phone.jpg') right center / cover no-repeat #f8f2e9;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(22px,4vw,48px);
+  min-height:clamp(300px,31vw,510px);
+  margin-bottom:clamp(16px,2.4vw,30px);
+  border-radius:12px;
+  background:linear-gradient(90deg,#f8f2e9 0%,#f8f2e9 22%,#f8f2e9ee 39%,#f8f2e900 68%),
+             url('img/brief-renovation-phone-v2.jpg') right center / auto 100% no-repeat #f8f2e9;
 }
 #vybor-resheniy .brief-photo-banner h2,
-#vybor-resheniy .brief-photo-banner .brief-lead { max-width: 53%; }
-#vybor-resheniy .brief-photo-banner .brief-lead { margin-bottom: 0; }
-@media (max-width:620px) {
+#vybor-resheniy .brief-photo-banner .brief-lead { max-width:min(53%,42ch); }
+#vybor-resheniy .brief-photo-banner .brief-lead { margin-bottom:0; }
+@media(max-width:620px){
   #vybor-resheniy .brief-photo-banner {
-    padding-bottom: clamp(130px,50vw,250px);
-    background: linear-gradient(180deg,#f8f2e9 0%,#f8f2e9 44%,#f8f2e900 72%),
-                url('img/brief-renovation-phone.jpg') right bottom / auto 70% no-repeat #f8f2e9;
+    display:block;
+    padding-bottom:clamp(170px,55vw,300px);
+    background:linear-gradient(180deg,#f8f2e9 0%,#f8f2e9 40%,#f8f2e900 68%),
+               url('img/brief-renovation-phone-v2.jpg') right bottom / auto 57% no-repeat #f8f2e9;
   }
   #vybor-resheniy .brief-photo-banner h2,
-  #vybor-resheniy .brief-photo-banner .brief-lead { max-width: none; }
+  #vybor-resheniy .brief-photo-banner .brief-lead { max-width:none; }
 }
 </style>
 </head>
@@ -1172,7 +1176,7 @@ main > #kontakty{
 
 
 <!-- Интеграция: вставить раздел перед #ceny, choices.css — в существующий style, choices.js — перед закрывающим body. -->
-<section class="section choice-section" id="vybor-resheniy" aria-labelledby="choice-heading"><div class="wrap"><div class="brief-photo-banner"><div class="eyebrow">Ремонт под Ваши задачи</div><h2 id="choice-heading">Что важно именно Вам?</h2><p class="brief-lead">Отметьте нужное и добавьте пожелания. Так мы начнём разговор с Ваших задач — без повторных объяснений.</p></div><form id="repair-brief"><div class="brief-question-grid">
+<section class="section choice-section" id="vybor-resheniy" aria-labelledby="choice-heading"><div class="wrap"><div class="brief-photo-banner"><div class="eyebrow">Ремонт под Ваши задачи</div><h2 id="choice-heading">Что важно<br>именно Вам?</h2><p class="brief-lead">Отметьте нужное и добавьте пожелания. Так мы начнём разговор с Ваших задач — без повторных объяснений.</p></div><form id="repair-brief"><div class="brief-question-grid">
   <fieldset class="brief-group" data-question="Тип объекта">
     <legend>Тип объекта</legend>
     <label><input type="radio" name="object" value="Новостройка"> Новостройка</label>
