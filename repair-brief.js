@@ -9,9 +9,12 @@
   const buttons = [...dialog.querySelectorAll('[data-brief-channel]')];
   const storageKey = 'repair-brief-attempt-v1';
   let busy = false, attempt = null;
-  const inputs = () => [...form.querySelectorAll('input[name="priority"]:checked')];
+  const inputs = () => [...form.querySelectorAll('.brief-question-grid input:checked')];
   function payload() {
-    return {priorities: inputs().map(i => ({id: i.value})), wishes: form.elements.wishes.value.trim(), consent: form.elements.briefConsent.checked};
+    const answers = inputs().map(input => input.closest('fieldset').dataset.question + ': ' + input.value);
+    const comment = form.elements.wishes.value.trim();
+    const wishes = [...answers, comment].filter(Boolean).join('\n');
+    return {priorities: [], wishes, consent: form.elements.briefConsent.checked};
   }
   async function configuration() {
     const r = await fetch('./repair-brief-config.json', {cache: 'no-store', signal: AbortSignal.timeout(10000)});
@@ -36,14 +39,14 @@
     try { sessionStorage.removeItem(storageKey); } catch (_) { /* Memory fallback. */ }
   }
   form.addEventListener('change', () => {
-    counter.textContent = inputs().length ? 'Выбрано: ' + inputs().length : 'Можно выбрать несколько пунктов';
+    counter.textContent = inputs().length ? 'Выбрано: ' + inputs().length : 'Один ответ на каждый вопрос';
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     if (!inputs().length && !form.elements.wishes.value.trim()) {
       status.textContent = 'Выберите хотя бы один пункт или напишите пожелание.';
-      form.querySelector('input[name="priority"]').focus();
+      form.querySelector('.brief-question-grid input').focus();
       return;
     }
     status.textContent = '';

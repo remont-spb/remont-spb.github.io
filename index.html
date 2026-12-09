@@ -902,7 +902,17 @@ main > #kontakty{
   #preimushchestva .adv-list li:nth-last-child(-n+2) { border-bottom: 0; }
 }
 </style>
-<style id="compact-footer">.footer{padding-block:4px}.footer-inner{gap:4px 20px}.footer .footer-note{line-height:1.35}.footer .footer-note a{margin-top:2px}</style><style id="faq-below-heading">#usloviya .faq{grid-template-columns:minmax(0,1fr);gap:clamp(12px,2svh,22px)}</style></head>
+<style id="compact-footer">.footer{padding-block:4px}.footer-inner{gap:4px 20px}.footer .footer-note{line-height:1.35}.footer .footer-note a{margin-top:2px}</style><style id="faq-below-heading">#usloviya .faq{grid-template-columns:minmax(0,1fr);gap:clamp(12px,2svh,22px)}</style><style id="compact-repair-brief">
+.brief-question-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 26px; }
+.brief-question-grid .brief-group { min-width:0; margin:0; padding:0 0 10px; border:0; border-bottom:1px solid var(--line); }
+.brief-question-grid .brief-group legend { margin-bottom:6px; color:var(--navy); font-size:16px; }
+.brief-question-grid label { display:flex; align-items:baseline; gap:8px; padding-block:3px; cursor:pointer; font-size:15px; }
+.brief-question-grid input { flex:none; margin:0; accent-color:var(--accent); }
+#brief-wishes { min-height:54px; }
+@media(max-width:780px){.brief-question-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:430px){.brief-question-grid{grid-template-columns:1fr}}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -979,7 +989,49 @@ main > #kontakty{
 
 
 <!-- Интеграция: вставить раздел перед #ceny, choices.css — в существующий style, choices.js — перед закрывающим body. -->
-<section class="section choice-section" id="vybor-resheniy" aria-labelledby="choice-heading"><div class="wrap"><div class="eyebrow">Ремонт под Ваши задачи</div><h2 id="choice-heading">Что важно именно Вам?</h2><p class="brief-lead">Отметьте нужное и добавьте пожелания. Так мы начнём разговор с Ваших задач — без повторных объяснений.</p><form id="repair-brief"><fieldset class="brief-group"><legend>Задача</legend><div class="brief-options"><label><input type="checkbox" name="priority" value="live"><span>Ремонт для себя</span></label><label><input type="checkbox" name="priority" value="rent"><span>Ремонт под сдачу</span></label><label><input type="checkbox" name="priority" value="sale"><span>Подготовить к продаже</span></label><label><input type="checkbox" name="priority" value="partial"><span>Обновить отдельные комнаты</span></label></div></fieldset><fieldset class="brief-group"><legend>Сроки и бюджет</legend><div class="brief-options"><label><input type="checkbox" name="priority" value="soon"><span>Начать как можно скорее</span></label><label><input type="checkbox" name="priority" value="deadline"><span>Закончить к определённой дате</span></label><label><input type="checkbox" name="priority" value="budget"><span>Уложиться в бюджет</span></label><label><input type="checkbox" name="priority" value="stages"><span>Ремонт по этапам</span></label></div></fieldset><fieldset class="brief-group"><legend>Комфорт и планировка</legend><div class="brief-options"><label><input type="checkbox" name="priority" value="layout"><span>Нужна перепланировка</span></label><label><input type="checkbox" name="priority" value="quiet"><span>Важна звукоизоляция</span></label><label><input type="checkbox" name="priority" value="smart"><span>Умный дом</span></label><label><input type="checkbox" name="priority" value="storage"><span>Больше мест хранения</span></label><label><input type="checkbox" name="priority" value="light"><span>Продуманный свет</span></label><label><input type="checkbox" name="priority" value="climate"><span>Комфортный климат</span></label></div></fieldset><fieldset class="brief-group"><legend>Помощь с ремонтом</legend><div class="brief-options"><label><input type="checkbox" name="priority" value="project"><span>Есть дизайн-проект</span></label><label><input type="checkbox" name="priority" value="design"><span>Нужна помощь с дизайном</span></label><label><input type="checkbox" name="priority" value="engineering"><span>Заменить электрику и сантехнику</span></label><label><input type="checkbox" name="priority" value="materials"><span>Помощь с материалами</span></label></div></fieldset><label class="brief-personal" for="brief-wishes">Ваши пожелания <small>Необязательно</small></label><textarea id="brief-wishes" name="wishes" maxlength="800" rows="4" placeholder="Например: квартира 60 м², ремонт под сдачу. Хотим закончить к сентябрю, важны износостойкие материалы."></textarea><label class="brief-consent"><input type="checkbox" name="briefConsent" required><span>Согласен на сохранение пожеланий и передачу в выбранный бот для подготовки расчёта. <a href="./privacy.html#website-brief" target="_blank" rel="noopener">Условия обработки</a></span></label><div class="brief-bottom"><span id="brief-count" aria-live="polite">Можно выбрать несколько пунктов</span><button class="btn btn-primary" type="submit">Передать пожелания <svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><p id="brief-status" role="status"></p></form></div></section>
+<section class="section choice-section" id="vybor-resheniy" aria-labelledby="choice-heading"><div class="wrap"><div class="eyebrow">Ремонт под Ваши задачи</div><h2 id="choice-heading">Что важно именно Вам?</h2><p class="brief-lead">Отметьте нужное и добавьте пожелания. Так мы начнём разговор с Ваших задач — без повторных объяснений.</p><form id="repair-brief"><div class="brief-question-grid">
+  <fieldset class="brief-group" data-question="Тип объекта">
+    <legend>Тип объекта</legend>
+    <label><input type="radio" name="object" value="Новостройка"> Новостройка</label>
+    <label><input type="radio" name="object" value="Вторичное жильё"> Вторичное жильё</label>
+    <label><input type="radio" name="object" value="Загородный дом"> Загородный дом</label>
+  </fieldset>
+  <fieldset class="brief-group" data-question="Общая площадь">
+    <legend>Общая площадь</legend>
+    <label><input type="radio" name="area" value="До 60 м²"> До 60 м²</label>
+    <label><input type="radio" name="area" value="От 60 до 100 м²"> От 60 до 100 м²</label>
+    <label><input type="radio" name="area" value="Более 100 м²"> Более 100 м²</label>
+  </fieldset>
+  <fieldset class="brief-group" data-question="Объём ремонта">
+    <legend>Объём ремонта</legend>
+    <label><input type="radio" name="rooms" value="Одна комната"> Одна комната</label>
+    <label><input type="radio" name="rooms" value="Несколько комнат"> Несколько комнат</label>
+    <label><input type="radio" name="rooms" value="Вся квартира"> Вся квартира</label>
+  </fieldset>
+  <fieldset class="brief-group" data-question="Высота потолков">
+    <legend>Высота потолков</legend>
+    <label><input type="radio" name="ceiling" value="2,5 м"> 2,5 м</label>
+    <label><input type="radio" name="ceiling" value="2,7 м"> 2,7 м</label>
+    <label><input type="radio" name="ceiling" value="3 м"> 3 м</label>
+    <label><input type="radio" name="ceiling" value="3,2 м"> 3,2 м</label>
+    <label><input type="radio" name="ceiling" value="Свой вариант"> Свой вариант</label>
+  </fieldset>
+  <fieldset class="brief-group" data-question="Вид ремонта">
+    <legend>Вид ремонта</legend>
+    <label><input type="radio" name="repair" value="Косметический"> Косметический</label>
+    <label><input type="radio" name="repair" value="Капитальный"> Капитальный</label>
+    <label><input type="radio" name="repair" value="Дизайнерский"> Дизайнерский</label>
+    <label><input type="radio" name="repair" value="Нужна консультация"> Нужна консультация</label>
+    <label><input type="radio" name="repair" value="Свой вариант"> Свой вариант</label>
+  </fieldset>
+  <fieldset class="brief-group" data-question="Когда планируете начать ремонт?">
+    <legend>Когда планируете начать ремонт?</legend>
+    <label><input type="radio" name="start" value="Как можно скорее"> Как можно скорее</label>
+    <label><input type="radio" name="start" value="В течение месяца"> В течение месяца</label>
+    <label><input type="radio" name="start" value="В течение полугода"> В течение полугода</label>
+    <label><input type="radio" name="start" value="Пока прицениваюсь"> Пока прицениваюсь</label>
+  </fieldset>
+</div><label class="brief-personal" for="brief-wishes">Ваши пожелания <small>Необязательно</small></label><textarea id="brief-wishes" name="wishes" maxlength="450" rows="2" placeholder="Укажите детали ремонта или свой вариант ответа."></textarea><label class="brief-consent"><input type="checkbox" name="briefConsent" required><span>Согласен на сохранение пожеланий и передачу в выбранный бот для подготовки расчёта. <a href="./privacy.html#website-brief" target="_blank" rel="noopener">Условия обработки</a></span></label><div class="brief-bottom"><span id="brief-count" aria-live="polite">Один ответ на каждый вопрос</span><button class="btn btn-primary" type="submit">Передать пожелания <svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><p id="brief-status" role="status"></p></form></div></section>
 
 <section class="about" id="o-nas"><div class="wrap about-content"><div class="about-text"><div class="eyebrow">О бригаде</div><h2>Ремонт делают люди.<br>Сервис — тоже.</h2><p>Бывший ресторатор привносит в ремонт опыт хорошего сервиса: внимание к человеку и организацию процесса.</p><p>В команде работают профильные специалисты. Для смежных задач есть подрядчики: остекление, кондиционеры, кухни и мебель, двери, умный дом и шумоизоляция.</p></div><div class="stats"><div class="stat"><strong>20+</strong><p>человек<br>в бригаде</p></div><div class="stat"><strong>3 <small>дня</small></strong><p>максимальный срок выхода<br>после подписания договора</p></div></div></div></section>
 
@@ -1259,5 +1311,5 @@ modal.addEventListener('touchend', event => {
   if (Math.abs(dx) < 45 || Math.abs(dx) < 1.5 * Math.abs(touch.clientY - start.y)) return;
   modal.querySelector(dx < 0 ? '[data-photo-next]' : '[data-photo-prev]').click();
 }, { passive: true });
-modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();modal.querySelector('[data-photo-next]').click();}if(e.key==='ArrowLeft'){e.preventDefault();modal.querySelector('[data-photo-prev]').click();}});modal.addEventListener('close',()=>{document.body.style.overflow='';trigger?.focus();});})();</script><script>document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mobile-menu[open]').forEach(d=>d.open=false);});</script><dialog id="brief-channel" class="phone-choice" aria-labelledby="brief-channel-title"><form method="dialog" class="phone-choice-close-form"><button class="phone-choice-close" aria-label="Закрыть выбор мессенджера">×</button></form><div class="eyebrow">Продолжим разговор</div><h2 id="brief-channel-title">Где Вам удобнее?</h2><p>Сохраним пожелания на 48 часов. В выбранном мессенджере нажмите «Старт» — бот покажет Ваш выбор и продолжит анкету. Не пересылайте личную ссылку другим людям.</p><div class="bot-choice-actions"><button type="button" data-brief-channel="telegram">Telegram</button><button type="button" data-brief-channel="max">MAX</button></div><p id="brief-delivery-status" role="status"></p></dialog><script src="./repair-brief.js?v=max-website" defer></script></body>
+modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();modal.querySelector('[data-photo-next]').click();}if(e.key==='ArrowLeft'){e.preventDefault();modal.querySelector('[data-photo-prev]').click();}});modal.addEventListener('close',()=>{document.body.style.overflow='';trigger?.focus();});})();</script><script>document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mobile-menu[open]').forEach(d=>d.open=false);});</script><dialog id="brief-channel" class="phone-choice" aria-labelledby="brief-channel-title"><form method="dialog" class="phone-choice-close-form"><button class="phone-choice-close" aria-label="Закрыть выбор мессенджера">×</button></form><div class="eyebrow">Продолжим разговор</div><h2 id="brief-channel-title">Где Вам удобнее?</h2><p>Сохраним пожелания на 48 часов. В выбранном мессенджере нажмите «Старт» — бот покажет Ваш выбор и продолжит анкету. Не пересылайте личную ссылку другим людям.</p><div class="bot-choice-actions"><button type="button" data-brief-channel="telegram">Telegram</button><button type="button" data-brief-channel="max">MAX</button></div><p id="brief-delivery-status" role="status"></p></dialog><script src="./repair-brief.js?v=compact-questions" defer></script></body>
 </html>
