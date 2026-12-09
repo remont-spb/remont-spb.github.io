@@ -920,6 +920,13 @@ main > #kontakty{
 }
 #main #preimushchestva .guarantee::after { content: none; }
 </style>
+<style id="crew-plan-card">
+#o-nas .stat-crew {
+  min-height: clamp(220px, 30vw, 360px);
+  background: linear-gradient(180deg, #eef7ff 0%, #e1f1fbe8 27%, transparent 52%) top / 100% 100% no-repeat,
+              url('img/crew-plan.jpg') center bottom / cover no-repeat #deedf8;
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -1041,7 +1048,7 @@ main > #kontakty{
   </fieldset>
 </div><label class="brief-personal" for="brief-wishes">Ваши пожелания <small>Необязательно</small></label><textarea id="brief-wishes" name="wishes" maxlength="450" rows="2" placeholder="Укажите детали ремонта или свой вариант ответа."></textarea><label class="brief-consent"><input type="checkbox" name="briefConsent" required><span>Согласен на сохранение пожеланий и передачу в выбранный бот для подготовки расчёта. <a href="./privacy.html#website-brief" target="_blank" rel="noopener">Условия обработки</a></span></label><div class="brief-bottom"><span id="brief-count" aria-live="polite">Один ответ на каждый вопрос</span><button class="btn btn-primary" type="submit">Передать пожелания <svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><p id="brief-status" role="status"></p></form></div></section>
 
-<section class="about" id="o-nas"><div class="wrap about-content"><div class="about-text"><div class="eyebrow">О бригаде</div><h2>Ремонт делают люди.<br>Сервис — тоже.</h2><p>Бывший ресторатор привносит в ремонт опыт хорошего сервиса: внимание к человеку и организацию процесса.</p><p>В команде работают профильные специалисты. Для смежных задач есть подрядчики: остекление, кондиционеры, кухни и мебель, двери, умный дом и шумоизоляция.</p></div><div class="stats"><div class="stat"><strong>20+</strong><p>человек<br>в бригаде</p></div><div class="stat"><strong>3 <small>дня</small></strong><p>максимальный срок выхода<br>после подписания договора</p></div></div></div></section>
+<section class="about" id="o-nas"><div class="wrap about-content"><div class="about-text"><div class="eyebrow">О бригаде</div><h2>Ремонт делают люди.<br>Сервис — тоже.</h2><p>Бывший ресторатор привносит в ремонт опыт хорошего сервиса: внимание к человеку и организацию процесса.</p><p>В команде работают профильные специалисты. Для смежных задач есть подрядчики: остекление, кондиционеры, кухни и мебель, двери, умный дом и шумоизоляция.</p></div><div class="stats"><div class="stat stat-crew"><strong>20+</strong><p>человек<br>в бригаде</p></div><div class="stat"><strong>3 <small>дня</small></strong><p>максимальный срок выхода<br>после подписания договора</p></div></div></div></section>
 
 
 <section class="section" id="usloviya"><div class="wrap"><div class="conditions-head"><div class="eyebrow">Условия</div><h2>Договорились.<br>Сделали. Приняли.</h2></div><div class="condition-grid"><article class="condition accent"><span class="circle"><svg fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Без предоплаты</h3><p>Вы оплачиваете выполненные работы поэтапно, после приёмки и подписания акта. Наличными или безналично.</p></article><article class="condition"><span class="circle"><svg fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#i-plan"/></svg></span><h3>Всё в договоре</h3><p>Фиксируем смету, сроки, гарантии и ответственность. Дополнительные работы выполняем только по согласованию.</p></article><article class="condition"><span class="circle"><svg fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Приёмка каждого этапа</h3><p>Если есть замечания, исправляем их до подписания акта. На все виды работ даём гарантию 3 года.</p></article></div>
