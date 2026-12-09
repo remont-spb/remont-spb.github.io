@@ -950,7 +950,32 @@ main > #kontakty{
   background: linear-gradient(180deg, #cce7fc, transparent 24%),
               url('img/crew-calendar.jpg') center 46% / cover no-repeat;
 }
-</style></head>
+</style><style id="photo-phone-waves">
+#ocenka-po-foto { overflow: clip; }
+#ocenka-po-foto .photo-estimate-visual .photo-phone { transform: rotate(3deg); }
+.photo-waves { position: absolute; inset: 0 0 7%; z-index: -1; display: grid; place-items: center; pointer-events: none; }
+.photo-waves span {
+  grid-area: 1 / 1;
+  width: min(65%, 310px);
+  aspect-ratio: 1;
+  border: 2px solid #6aa9cf;
+  border-radius: 50%;
+  animation: photo-phone-ripple 3.6s ease-out infinite;
+}
+.photo-waves span:nth-child(2) { animation-delay: -1.2s; }
+.photo-waves span:nth-child(3) { animation-delay: -2.4s; }
+@keyframes photo-phone-ripple {
+  from { transform: scale(.75); opacity: .65; }
+  to { transform: scale(1.95); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ocenka-po-foto .photo-estimate-visual::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-waves { display: none; }
+}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -996,6 +1021,7 @@ main > #kontakty{
 <p class="photo-estimate-note">Оценка по фото — первый ориентир. Точную стоимость закрепим в смете после замера или изучения дизайн-проекта. Если удобнее начать с разговора, <a href="#svyaz">свяжитесь с командой</a>.</p>
 </div>
 <div class="photo-estimate-visual" aria-label="Иллюстрация расчёта по фотографии интерьера">
+<div class="photo-waves" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="photo-phone"><a class="photo-bot-trigger" href="#svyaz" data-bot-choice aria-haspopup="dialog" aria-controls="bot-choice" aria-label="Выбрать Telegram или MAX для расчёта по фото"></a>
 <div class="photo-phone-speaker" aria-hidden="true"></div>
 <div class="photo-phone-title">Честный ремонт<span>Оценка по фото</span></div>
@@ -1071,7 +1097,7 @@ main > #kontakty{
   </fieldset>
 </div><label class="brief-personal" for="brief-wishes">Ваши пожелания <small>Необязательно</small></label><textarea id="brief-wishes" name="wishes" maxlength="450" rows="2" placeholder="Укажите детали ремонта или свой вариант ответа."></textarea><label class="brief-consent"><input type="checkbox" name="briefConsent" required><span>Согласен на сохранение пожеланий и передачу в выбранный бот для подготовки расчёта. <a href="./privacy.html#website-brief" target="_blank" rel="noopener">Условия обработки</a></span></label><div class="brief-bottom"><span id="brief-count" aria-live="polite">Один ответ на каждый вопрос</span><button class="btn btn-primary" type="submit">Передать пожелания <svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><p id="brief-status" role="status"></p></form></div></section>
 
-<section class="about" id="o-nas"><div class="wrap about-content"><div class="about-text"><div class="eyebrow">О бригаде</div><h2>Ремонт делают люди.<br>Сервис — тоже.</h2><p>Бывший ресторатор привносит в ремонт опыт хорошего сервиса: внимание к человеку и организацию процесса.</p><p>В команде работают профильные специалисты. Для смежных задач есть подрядчики: остекление, кондиционеры, кухни и мебель, двери, умный дом и шумоизоляция.</p></div><div class="stats"><div class="stat stat-crew"><strong>20+</strong><p>человек<br>в бригаде</p></div><div class="stat stat-crew stat-calendar"><strong>3 <small>дня</small></strong><p>максимальный срок выхода<br>после подписания договора</p></div></div></div></section>
+<section class="about" id="o-nas"><div class="wrap about-content"><div class="about-text"><div class="eyebrow">О бригаде</div><h2>Ремонт делают люди.<br>Сервис — тоже.</h2><p>Бывший ресторатор привносит в ремонт опыт хорошего сервиса: внимание к человеку и организацию процесса.</p><p>В команде работают профильные специалисты. Для смежных задач есть подрядчики: остекление, кондиционеры, кухни и мебель, двери, умный дом и шумоизоляция.</p></div><div class="stats"><div class="stat stat-crew"><strong>20+</strong><p>человек<br>в бригаде</p></div><div class="stat stat-crew stat-calendar"><strong>3 <small>дня</small></strong><p>максимальный срок выхода бригады</p></div></div></div></section>
 
 
 <section class="section" id="usloviya"><div class="wrap"><div class="conditions-head"><div class="eyebrow">Условия</div><h2>Договорились.<br>Сделали. Приняли.</h2></div><div class="condition-grid"><article class="condition accent"><span class="circle"><svg fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Без предоплаты</h3><p>Вы оплачиваете выполненные работы поэтапно, после приёмки и подписания акта. Наличными или безналично.</p></article><article class="condition"><span class="circle"><svg fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#i-plan"/></svg></span><h3>Всё в договоре</h3><p>Фиксируем смету, сроки, гарантии и ответственность. Дополнительные работы выполняем только по согласованию.</p></article><article class="condition"><span class="circle"><svg fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Приёмка каждого этапа</h3><p>Если есть замечания, исправляем их до подписания акта. На все виды работ даём гарантию 3 года.</p></article></div>
