@@ -975,6 +975,19 @@ main > #kontakty{
   .photo-waves { display: none; }
 }
 </style>
+<style id="crew-cards-full-photo">
+#o-nas .stat-crew {
+  background: linear-gradient(180deg, #101921e6, #101921bc 28%, transparent 58%),
+              var(--crew-photo, url('img/crew-plan-v2.jpg')) center 44% / cover no-repeat #27333b;
+}
+#o-nas .stat-calendar { --crew-photo: url('img/crew-calendar.jpg'); }
+#o-nas .stat-calendar::before { content: none; }
+#o-nas .stat-crew strong, #o-nas .stat-crew strong small, #o-nas .stat-crew p {
+  color: #fff;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 1px 5px #0008;
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
