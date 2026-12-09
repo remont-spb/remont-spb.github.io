@@ -935,7 +935,22 @@ main > #kontakty{
   line-height: 1.16;
 }
 </style>
-<style id="crew-calendar-card">#o-nas .stat-calendar{--crew-card-image:url("img/crew-calendar.jpg")}</style></head>
+<style id="crew-calendar-card">
+#o-nas .stat-calendar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #cce7fc;
+}
+#o-nas .stat-calendar::before {
+  content: '';
+  position: absolute;
+  inset: 25% 0 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #cce7fc, transparent 24%),
+              url('img/crew-calendar.jpg') center 46% / cover no-repeat;
+}
+</style></head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
