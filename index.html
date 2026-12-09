@@ -1142,37 +1142,12 @@ main > #kontakty{
 #vybor-resheniy #brief-wishes{background:#fffcf6}
 @media(min-width:900px){
   #main #vybor-resheniy .brief-photo-banner{
-    min-height:clamp(265px,36svh,430px);
+    min-height:clamp(265px,29vw,460px);
     justify-content:center;
     padding-inline:clamp(24px,4vw,60px);
-    --brief-banner-height:clamp(265px,36svh,430px);
-    position:relative;
-    isolation:isolate;
-    overflow:hidden;
-    background:#f8ebdb;
-  }
-  #main #vybor-resheniy .brief-photo-banner::before,
-  #main #vybor-resheniy .brief-photo-banner::after{
-    content:"";
-    position:absolute;
-    inset-block:0;
-    z-index:-1;
-    pointer-events:none;
-  }
-  #main #vybor-resheniy .brief-photo-banner::before{
-    /* Expand the empty wall on the left. The right 70% retains its original proportions. */
-    left:30%;
-    width:calc((70% - var(--brief-banner-height) * 1.718 * .7) / .3);
     background:
-      linear-gradient(90deg,#f8ebdb,#f8ebdb00) left / min(110px,22%) 100% no-repeat,
-      url('img/brief-renovation-phone-v2.jpg') left / 100% 100% no-repeat;
-    clip-path:inset(0 70% 0 0);
-  }
-  #main #vybor-resheniy .brief-photo-banner::after{
-    right:0;
-    width:calc(var(--brief-banner-height) * 1.718);
-    background:url('img/brief-renovation-phone-v2.jpg') right / auto 100% no-repeat;
-    clip-path:inset(0 0 0 30%);
+      linear-gradient(90deg,#f8ebdb 34%,transparent 40%),
+      url('img/brief-renovation-phone-v2.jpg') right 20% / max(66%,calc(clamp(265px,29vw,460px) * 1.718)) auto no-repeat #f8ebdb;
   }
   #main #vybor-resheniy #choice-heading{font-size:clamp(29px,4.7svh,44px);line-height:1.04}
   #main #vybor-resheniy .brief-photo-banner .brief-lead{max-width:min(47%,35ch);font-size:16px;line-height:1.45}
