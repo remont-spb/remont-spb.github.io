@@ -997,7 +997,18 @@ main > #kontakty{
                     url('img/crew-plan-v2.jpg');
 }
 </style>
-<style id="projects-eyebrow-color">#seychas-v-rabote .projects-eyebrow::before{background:#fff}</style></head>
+<style id="projects-eyebrow-color">#seychas-v-rabote .projects-eyebrow::before{background:#fff}</style><style id="project-desktop-fit">
+@media (min-width:1101px) {
+  #main #seychas-v-rabote { padding-block: clamp(12px, 2svh, 24px); }
+  #seychas-v-rabote #current-work-title { max-width: none; }
+  #main #seychas-v-rabote .album-stage .album-strip :is(img,video) {
+    height: clamp(300px, calc(100svh - 220px), 810px);
+  }
+  #main #seychas-v-rabote .work-card-body { padding: clamp(18px, 2.7svh, 36px); }
+  #main #seychas-v-rabote .work-card-body .work-visit { margin-top: clamp(23px, 4svh, 42px); }
+}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
