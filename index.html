@@ -1098,6 +1098,31 @@ main > #kontakty{
   #vybor-resheniy .brief-photo-banner .brief-lead { max-width:none; }
 }
 </style>
+<style id="brief-screen-fit">
+#main #vybor-resheniy { padding-block:clamp(14px,2.1svh,30px); }
+#vybor-resheniy #repair-brief { max-width:none; }
+@media (min-width:900px) {
+  #main #vybor-resheniy .brief-photo-banner {
+    min-height:clamp(150px,23svh,225px);
+    padding:clamp(12px,2svh,24px) clamp(20px,4vw,48px);
+    margin-bottom:clamp(10px,1.8svh,18px);
+    background-size:auto, auto min(100%, 225px);
+  }
+  #main #vybor-resheniy .brief-photo-banner .eyebrow { margin-bottom:5px; }
+  #main #vybor-resheniy #choice-heading { font-size:clamp(24px,4.2svh,39px); line-height:1.04; }
+  #main #vybor-resheniy .brief-photo-banner .brief-lead { margin:7px 0 0; font-size:14px; line-height:1.4; }
+  #vybor-resheniy .brief-question-grid { gap:8px 22px; }
+  #main #vybor-resheniy .brief-group { margin:0; padding-bottom:5px; }
+  #vybor-resheniy .brief-group legend { margin-bottom:3px; font-size:15px; }
+  #vybor-resheniy .brief-question-grid label { padding-block:1px; line-height:1.35; }
+  #vybor-resheniy .brief-personal { margin:9px 0 4px; font-size:15px; }
+  #vybor-resheniy #brief-wishes { min-height:44px; padding:7px 10px; font-size:14px; line-height:1.35; }
+  #vybor-resheniy .brief-consent { margin-top:7px; font-size:13px; line-height:1.35; }
+  #vybor-resheniy .brief-bottom { margin-top:7px; }
+  #vybor-resheniy .brief-bottom .btn { min-height:44px; padding-block:8px; }
+  #vybor-resheniy :is(#brief-status,#brief-delivery-status):empty { display:none; }
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
