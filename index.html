@@ -1056,6 +1056,22 @@ main > #kontakty{
   #seychas-v-rabote .work-card > .work-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 </style>
+<style id="site-responsive-fit">
+#o-nas .about-content > *,
+#o-nas .stats > *,
+#ocenka-po-foto .photo-estimate-grid > * { min-width: 0; }
+#o-nas .stat-crew { width: 100%; }
+#ocenka-po-foto .photo-phone { max-width: 94%; }
+@media (760px < width <= 1100px) {
+  #o-nas .about-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+}
+@media (width <= 760px) {
+  #o-nas .about-content { grid-template-columns: minmax(0, 1fr); }
+}
+@media (1100px < width <= 1350px) {
+  .project-navigation { inset-inline: -34px; }
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
