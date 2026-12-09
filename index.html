@@ -1123,6 +1123,27 @@ main > #kontakty{
   #vybor-resheniy :is(#brief-status,#brief-delivery-status):empty { display:none; }
 }
 </style>
+<style id="brief-reference-layout">
+#vybor-resheniy .brief-photo-banner{border-radius:0}
+#vybor-resheniy .brief-question-grid .brief-group{
+  border:1px solid var(--sand-edge,var(--line));
+  border-radius:9px;
+  padding:8px 12px 10px;
+  background:#fff9;
+}
+#vybor-resheniy .brief-question-grid .brief-group legend{padding-inline:3px}
+@media(min-width:900px){
+  #main #vybor-resheniy .brief-photo-banner{
+    min-height:clamp(240px,34svh,420px);
+    justify-content:center;
+    background-size:auto,auto 100%;
+    background-position:left center,right center;
+  }
+  #main #vybor-resheniy #choice-heading{font-size:clamp(28px,4.7svh,44px)}
+  #main #vybor-resheniy .brief-photo-banner .brief-lead{max-width:min(48%,39ch);font-size:15px}
+  #main #vybor-resheniy .brief-question-grid .brief-group{padding:7px 12px 8px}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
