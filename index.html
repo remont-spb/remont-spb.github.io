@@ -922,9 +922,17 @@ main > #kontakty{
 </style>
 <style id="crew-plan-card">
 #o-nas .stat-crew {
-  min-height: clamp(220px, 30vw, 360px);
-  background: linear-gradient(180deg, #eef7ff 0%, #e1f1fbe8 27%, transparent 52%) top / 100% 100% no-repeat,
-              url('img/crew-plan.jpg') center bottom / cover no-repeat #deedf8;
+  min-height: clamp(240px, 30vw, 400px);
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(180deg, #cce7fc 0%, #cce7fc 27%, #cce7fc80 35%, transparent 46%) top / 100% 100% no-repeat,
+              url('img/crew-plan-v2.jpg') center bottom / 102% 74% no-repeat #cce7fc;
+}
+#o-nas .stat-crew p {
+  margin-top: 6px;
+  color: #172f51;
+  font-weight: 750;
+  font-size: clamp(15px, 1.65vw, 25px);
+  line-height: 1.16;
 }
 </style>
 </head>
