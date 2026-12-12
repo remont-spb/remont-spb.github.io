@@ -842,6 +842,20 @@ main > #kontakty{
 @media (max-width: 1100px) {
   .project-navigation { position: static; justify-content: flex-end; gap: 8px; transform: none; }
 }
+@media (max-width: 760px) {
+  #current-work-feed { --mobile-project-photo-height: min(128vw, 75svh); }
+  #current-work-feed .album-stage .album-strip :is(img,video) { height: var(--mobile-project-photo-height); }
+  #current-work-feed .project-navigation {
+    position: absolute;
+    inset: calc(var(--mobile-project-photo-height) / 2 + 1px) 1px auto;
+    z-index: 2;
+    justify-content: space-between;
+    transform: translateY(-50%);
+  }
+  #current-work-feed .project-navigation svg { filter: drop-shadow(0 1px 3px #000); }
+  #current-work-feed .album-stage > button.album-arrow:first-of-type { left: 44px; }
+  #current-work-feed .album-stage > button.album-arrow:last-of-type { right: 44px; }
+}
 </style>
 <style id="project-autoplay">
 @media (prefers-reduced-motion: no-preference) {
