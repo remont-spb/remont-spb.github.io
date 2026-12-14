@@ -1248,6 +1248,60 @@ main > #kontakty{
   #vybor-resheniy .brief-question-grid{gap:10px 16px}
 }
 </style>
+<style id="mobile-page-density">
+@media (max-width: 760px) {
+  #main > :is(.section,.about) { padding-block: 22px; }
+  #main > section:not(.hero) h2 { font-size: clamp(24px, 6vw, 32px); line-height: 1.14; }
+  #main > section:not(.hero) .eyebrow { margin-bottom: 10px; }
+  #main > section:not(.hero) p { line-height: 1.45; }
+  #main > section:not(.hero) :is(.section-heading,.conditions-head) { gap: 8px; margin-bottom: 14px; }
+
+  #ceny .pricing-grid { gap: 14px; }
+  #ceny .estimate { padding: 14px; }
+  #ocenka-po-foto .photo-estimate-grid { gap: 14px; }
+  #ocenka-po-foto .photo-phone { width: 176px; border-width: 5px; padding: 17px 8px 10px; }
+  #ocenka-po-foto .photo-phone-speaker { top: 6px; height: 3px; }
+  #ocenka-po-foto .photo-phone-title { padding-bottom: 7px; }
+  #ocenka-po-foto .photo-phone img { height: 92px; }
+  #ocenka-po-foto .photo-phone-copy { padding: 7px 3px 4px; }
+  #ocenka-po-foto .photo-phone-copy strong { font-size: 13px; }
+  #ocenka-po-foto .photo-phone-copy p { margin-top: 4px; }
+  #ocenka-po-foto .photo-phone-tag { margin-bottom: 4px; }
+  #ocenka-po-foto .photo-phone-bottom { margin-top: 6px; }
+  #ocenka-po-foto .photo-visual-note { margin-top: 10px; }
+  #ocenka-po-foto .photo-estimate-steps { gap: 9px; margin-top: 14px; padding-top: 12px; }
+
+  #current-work-feed { --mobile-project-photo-height: clamp(200px, 42svh, 370px); }
+  #current-work-feed .work-card-body { padding: 13px; }
+  #current-work-feed .work-card-body > :is(h3,p,.work-timing) { min-block-size: 0; }
+  #current-work-feed .work-card-body h3 { font-size: clamp(17px, 4.5vw, 22px); }
+  #current-work-feed .work-visit { margin-top: 10px; padding: 10px; }
+
+  #preimushchestva .guarantee { min-height: 0; padding: 16px; }
+  #preimushchestva .guarantee .number { font-size: 57px; }
+  #preimushchestva .guarantee small { margin-top: 10px; }
+  #preimushchestva .adv-list li { padding-block: 9px; gap: 10px; }
+
+  #main #vybor-resheniy .brief-photo-banner { min-height: 0; padding: 16px 14px 108px; margin-bottom: 10px; }
+  #vybor-resheniy .brief-question-grid { gap: 8px; }
+  #vybor-resheniy .brief-question-grid .brief-group { padding: 8px; }
+  #vybor-resheniy .brief-question-grid legend { font-size: 14px; }
+  #vybor-resheniy .brief-question-grid label { font-size: 13px; gap: 5px; }
+  #vybor-resheniy #brief-wishes { min-height: 60px; padding: 8px; }
+
+  #o-nas .about-content { gap: 14px; padding-top: 0; }
+  #o-nas .about-text p { margin-top: 10px; }
+  #o-nas .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #o-nas .stat-crew { min-height: 0; aspect-ratio: 4 / 5; padding: 10px; }
+  #usloviya .condition-grid { gap: 8px; margin-top: 12px; }
+  #usloviya .condition { min-height: 0; padding: 11px 11px 11px 56px; }
+  #usloviya .condition .circle { inset: 12px auto auto 12px; width: 32px; height: 32px; }
+  #usloviya .condition h3 { font-size: 17px; margin-bottom: 4px; }
+  #usloviya .faq { margin-top: 14px; padding-top: 12px; }
+  #kontakty .contacts-grid { gap: 12px; padding-top: clamp(110px, 36vw, 210px); }
+  #kontakty :is(.contact-works,.contact-write,.contact-phone) { padding-top: 9px; }
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
