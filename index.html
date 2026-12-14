@@ -1361,6 +1361,14 @@ main > #kontakty{
   #main #vybor-resheniy .brief-question-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 }
 </style>
+<style id="project-video-viewer-style">
+.work-video-open { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--ink); cursor: pointer; }
+.work-video-open > img { display: block; width: 100%; }
+.work-video-play { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #14263de8; color: white; font-size: 23px; }
+#project-video-viewer { box-sizing: border-box; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: white; }
+#project-video-viewer > video { display: block; width: 100%; height: 100%; object-fit: contain; }
+#project-video-viewer .work-lightbox-close { z-index: 1; background: #14263de8; color: white; border-radius: 50%; }
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -1617,7 +1625,21 @@ main > #kontakty{
             const gallery=element('div','work-gallery-grid');
             photos.forEach((photo,i)=>{const link=element('a','work-photo');link.href=imageURL(photo.src);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',`Открыть фото ${i+1} в полном размере`);const image=element('img');image.src=imageURL(photo.src);image.alt=photo.alt||`Фото ${i+1}`;image.loading='lazy';image.width=960;image.height=1280;link.append(image);gallery.append(link);});
             if(videos.length){const heading=element('h4','work-videos-title','Видео с объекта');gallery.append(heading);}
-            videos.forEach((video,i)=>{const figure=element('figure','work-video');const player=element('video');player.controls=true;player.playsInline=true;player.preload='none';player.src=imageURL(video.src);if(imageURL(video.poster))player.poster=imageURL(video.poster);player.setAttribute('aria-label',video.title||`Видео ${i+1}`);const fallback=element('a','', 'Открыть видео');fallback.href=player.src;player.append(fallback);figure.append(player,element('figcaption','',video.title||`Видео ${i+1}`));gallery.append(figure);});
+            videos.forEach((video, i) => {
+              const title = video.title || 'Видео ' + (i + 1);
+              const figure = element('figure', 'work-video');
+              const button = element('button', 'work-video-open');
+              button.type = 'button';
+              button.dataset.videoSrc = imageURL(video.src);
+              button.setAttribute('aria-label', 'Воспроизвести на весь экран: ' + title);
+              const poster = element('img');
+              poster.alt = '';
+              poster.loading = 'lazy';
+              poster.src = imageURL(video.poster) || imageURL(p.image);
+              button.append(poster, element('span', 'work-video-play', '▶'));
+              figure.append(button, element('figcaption', '', title));
+              gallery.append(figure);
+            });
             gallery.id = 'project-gallery-' + (projects.indexOf(p) + 1);
             toggle.setAttribute('aria-controls', gallery.id);
             details.addEventListener('toggle', () => {
@@ -1756,6 +1778,34 @@ dialog.addEventListener('pointerdown',event=>{backdropPress=event.target===dialo
 dialog.addEventListener('click',event=>{if(backdropPress&&event.target===dialog&&outside(event))dialog.close();backdropPress=false;});
 dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
 })();</script>
+<dialog id="project-video-viewer" aria-label="Видео с объекта">
+  <button type="button" class="work-lightbox-close" aria-label="Закрыть видео" autofocus>×</button>
+  <video controls playsinline></video>
+</dialog>
+<script>
+(() => {
+  const viewer = document.getElementById('project-video-viewer');
+  const player = viewer.querySelector('video');
+  let trigger;
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.work-video-open');
+    if (!button) return;
+    trigger = button;
+    player.src = button.dataset.videoSrc;
+    viewer.showModal();
+    viewer.requestFullscreen?.().catch(() => {});
+    player.play().catch(() => {});
+  });
+  viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    if (document.fullscreenElement === viewer) document.exitFullscreen().catch(() => {});
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    trigger?.focus();
+  });
+})();
+</script>
 <dialog id="work-lightbox" aria-label="Просмотр фотографии"><button type="button" class="work-lightbox-close" aria-label="Закрыть фотографию">×</button><img alt=""><div class="work-lightbox-nav"><button type="button" data-photo-prev aria-label="Предыдущее фото"></button><span aria-live="polite"></span><button type="button" data-photo-next aria-label="Следующее фото"></button></div></dialog>
 <script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;show();modal.showModal();document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
 modal.addEventListener('touchstart', event => {
