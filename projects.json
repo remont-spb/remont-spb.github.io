@@ -47,6 +47,7 @@
       ],
       "videos": [],
       "startedAt": "2026-08-31",
+      "workingDays": 60,
       "carouselPhotoLimit": 4
     },
     {
@@ -54,6 +55,8 @@
       "title": "ЖК «DREAMLINE»\nв Санкт-Петербурге",
       "stage": "Готовый ремонт",
       "description": "На фото — прихожая с бордовыми стенами, санузел с контрастной плиткой, спальня и гостиная.",
+      "startedAt": "2025-11-11",
+      "workingDays": 42,
       "image": "img/dreamline/01.jpg",
       "alt": "Прихожая с бордовыми стенами и белыми дверями",
       "photos": [
