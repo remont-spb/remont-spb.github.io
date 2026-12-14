@@ -817,16 +817,17 @@ main > #kontakty{
   #work-lightbox {
     width: max-content;
     max-width: 94vw;
-    padding: 0 54px;
-    overflow: hidden;
+    padding: 0;
+    overflow: visible;
   }
   #work-lightbox > img {
     width: auto;
     height: auto;
     max-width: min(1000px, calc(94vw - 108px));
     max-height: 90dvh;
+    border-radius: 12px;
   }
-  #work-lightbox .work-lightbox-close { right: 5px; }
+  #work-lightbox .work-lightbox-close { right: 8px; top: 8px; border-radius: 50%; background: #fffffff0; }
   #work-lightbox .work-lightbox-nav button {
     position: absolute;
     top: 50%;
@@ -836,9 +837,10 @@ main > #kontakty{
     width: 44px;
     border: 0;
   }
+  #work-lightbox .work-lightbox-nav button { background: white; border-radius: 50%; }
   #work-lightbox .work-lightbox-nav button:hover { background: var(--mist); }
-  #work-lightbox [data-photo-prev] { left: 5px; }
-  #work-lightbox [data-photo-next] { right: 5px; }
+  #work-lightbox [data-photo-prev] { left: -52px; }
+  #work-lightbox [data-photo-next] { right: -52px; }
   #work-lightbox .work-lightbox-nav button::before {
     content: "";
     width: 11px;
