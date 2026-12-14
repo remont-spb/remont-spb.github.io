@@ -853,7 +853,53 @@ main > #kontakty{
     transform: translateY(-50%);
   }
   #current-work-feed .project-navigation svg { filter: drop-shadow(0 1px 3px #000); }
+  #current-work-feed .work-card { margin-inline: 36px; }
+  #current-work-feed .project-navigation button { width: 35px; }
+  #current-work-feed .project-navigation svg { width: 24px; height: 24px; }
   #current-work-feed .album-stage > button.album-arrow { display: none; }
+
+  #work-lightbox { padding: 0; overflow: hidden; }
+  #work-lightbox > img { height: min(94dvh, 156vw); object-fit: cover; }
+  #work-lightbox .work-lightbox-close {
+    z-index: 1;
+    top: 8px;
+    right: 8px;
+    border-radius: 50%;
+    background: #fffffff0;
+  }
+  #work-lightbox .work-lightbox-nav {
+    position: absolute;
+    inset: auto 10px 10px auto;
+    border-radius: 12px;
+    padding: 4px 8px;
+    background: #fffffff0;
+    font-size: 13px;
+    pointer-events: none;
+  }
+  #work-lightbox .work-lightbox-nav button { display: none; }
+
+  #current-work-feed .album-stage:has(> .album-arrow)::after,
+  #work-lightbox[data-multiple-photos]::after {
+    content: "↔  Листайте фото";
+    position: absolute;
+    inset: auto auto 42px 50%;
+    translate: -50% 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #14263de8;
+    color: white;
+    font: 700 12px/1.5 var(--font);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #current-work-feed .album-stage:has(> .album-arrow)::after,
+    #work-lightbox[data-multiple-photos]::after { animation: photo-swipe-hint 1.4s ease-in-out 3; }
+  }
+}
+@keyframes photo-swipe-hint {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
 }
 </style>
 <style id="project-autoplay">
@@ -1564,7 +1610,7 @@ dialog.addEventListener('click',event=>{if(backdropPress&&event.target===dialog&
 dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
 })();</script>
 <dialog id="work-lightbox" aria-label="Просмотр фотографии"><button type="button" class="work-lightbox-close" aria-label="Закрыть фотографию">×</button><img alt=""><div class="work-lightbox-nav"><button type="button" data-photo-prev aria-label="Предыдущее фото">←</button><span aria-live="polite"></span><button type="button" data-photo-next aria-label="Следующее фото">→</button></div></dialog>
-<script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;show();modal.showModal();document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
+<script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;modal.toggleAttribute("data-multiple-photos",links.length>1);show();modal.showModal();document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
 modal.addEventListener('touchstart', event => {
   const touch = event.touches[0];
   startTouch = event.touches.length === 1 && event.target === image
@@ -1574,11 +1620,11 @@ modal.addEventListener('touchcancel', () => { startTouch = null; });
 modal.addEventListener('touchend', event => {
   const start = startTouch;
   startTouch = null;
-  if (!start || event.touches.length) return;
+  if (!start || event.touches.length || links.length < 2) return;
   const touch = Array.from(event.changedTouches).find(item => item.identifier === start.id);
   if (!touch) return;
   const dx = touch.clientX - start.x;
-  if (Math.abs(dx) < 45 || Math.abs(dx) < 1.5 * Math.abs(touch.clientY - start.y)) return;
+  if (Math.abs(dx) < 35 || Math.abs(dx) < 1.5 * Math.abs(touch.clientY - start.y)) return;
   modal.querySelector(dx < 0 ? '[data-photo-next]' : '[data-photo-prev]').click();
 }, { passive: true });
 modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();modal.querySelector('[data-photo-next]').click();}if(e.key==='ArrowLeft'){e.preventDefault();modal.querySelector('[data-photo-prev]').click();}});modal.addEventListener('close',()=>{document.body.style.overflow='';trigger?.focus();});})();</script><script>document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mobile-menu[open]').forEach(d=>d.open=false);});</script><dialog id="brief-channel" class="phone-choice" aria-labelledby="brief-channel-title"><form method="dialog" class="phone-choice-close-form"><button class="phone-choice-close" aria-label="Закрыть выбор мессенджера">×</button></form><div class="eyebrow">Продолжим разговор</div><h2 id="brief-channel-title">Где Вам удобнее?</h2><p>Сохраним пожелания на 48 часов. В выбранном мессенджере нажмите «Старт» — бот покажет Ваш выбор и продолжит анкету. Не пересылайте личную ссылку другим людям.</p><div class="bot-choice-actions"><button type="button" data-brief-channel="telegram">Telegram</button><button type="button" data-brief-channel="max">MAX</button></div><p id="brief-delivery-status" role="status"></p></dialog><script src="./repair-brief.js?v=compact-questions" defer></script></body>
