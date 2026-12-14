@@ -837,10 +837,17 @@ main > #kontakty{
     width: 44px;
     border: 0;
   }
-  #work-lightbox .work-lightbox-nav button { background: white; border-radius: 50%; }
-  #work-lightbox .work-lightbox-nav button:hover { background: var(--mist); }
-  #work-lightbox [data-photo-prev] { left: -52px; }
-  #work-lightbox [data-photo-next] { right: -52px; }
+  #work-lightbox .work-lightbox-nav button {
+    background: transparent;
+    color: white;
+    filter: drop-shadow(0 1px 3px #000);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #work-lightbox[open] .work-lightbox-nav button { animation: gallery-direction 1.15s ease-in-out 3; }
+  }
+  #work-lightbox .work-lightbox-nav button:hover { color: var(--sky); }
+  #work-lightbox [data-photo-prev] { left: -52px; --gallery-nudge: -5px; }
+  #work-lightbox [data-photo-next] { right: -52px; --gallery-nudge: 5px; }
   #work-lightbox .work-lightbox-nav button::before {
     content: "";
     width: 11px;
