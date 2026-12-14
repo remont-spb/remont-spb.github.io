@@ -1315,19 +1315,21 @@ main > #kontakty{
 #main #o-nas .about-text p + p { margin-top: .75em; }
 </style>
 <style id="steps-and-conditions-layout">
-#main #ocenka-po-foto .photo-estimate-steps li { gap: 8px; }
+#main #ocenka-po-foto .photo-estimate-steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+#main #ocenka-po-foto .photo-estimate-steps li { gap: 8px; align-items: center; }
 #main #ocenka-po-foto .photo-estimate-steps li > span { width: 30px; height: 30px; }
 #main #ocenka-po-foto .photo-estimate-steps strong { font-size: 15px; line-height: 1.25; }
-@media (min-width: 761px) {
+#main #usloviya .condition { text-align: left; padding-inline: 12px; }
+#main #usloviya .condition .circle { position: static; margin: 0 0 8px; }
+@media (min-width: 930px) {
   #main #ocenka-po-foto .photo-estimate-steps {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 12px;
+    gap: 10px;
   }
-  #main #usloviya .condition { padding-inline: 14px; }
-  #main #usloviya .condition .circle { position: static; margin: 0 0 12px; }
-}
-@media (min-width: 980px) {
-  #main #ocenka-po-foto .photo-estimate-steps strong { white-space: nowrap; }
+  #main #ocenka-po-foto .photo-estimate-steps strong { font-size: clamp(13px, 1.4vw, 16px); }
 }
 </style>
 </head>
