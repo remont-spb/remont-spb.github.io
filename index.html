@@ -878,28 +878,6 @@ main > #kontakty{
   }
   #work-lightbox .work-lightbox-nav button { display: none; }
 
-  #current-work-feed .album-stage:has(> .album-arrow)::after,
-  #work-lightbox[data-multiple-photos]::after {
-    content: "↔  Листайте фото";
-    position: absolute;
-    inset: auto auto 42px 50%;
-    translate: -50% 0;
-    padding: 6px 12px;
-    border-radius: 20px;
-    background: #14263de8;
-    color: white;
-    font: 700 12px/1.5 var(--font);
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    #current-work-feed .album-stage:has(> .album-arrow)::after,
-    #work-lightbox[data-multiple-photos]::after { animation: photo-swipe-hint 1.4s ease-in-out 3; }
-  }
-}
-@keyframes photo-swipe-hint {
-  25% { transform: translateX(-8px); }
-  75% { transform: translateX(8px); }
 }
 </style>
 <style id="project-autoplay">
@@ -1610,7 +1588,7 @@ dialog.addEventListener('click',event=>{if(backdropPress&&event.target===dialog&
 dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
 })();</script>
 <dialog id="work-lightbox" aria-label="Просмотр фотографии"><button type="button" class="work-lightbox-close" aria-label="Закрыть фотографию">×</button><img alt=""><div class="work-lightbox-nav"><button type="button" data-photo-prev aria-label="Предыдущее фото">←</button><span aria-live="polite"></span><button type="button" data-photo-next aria-label="Следующее фото">→</button></div></dialog>
-<script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;modal.toggleAttribute("data-multiple-photos",links.length>1);show();modal.showModal();document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
+<script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;show();modal.showModal();document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
 modal.addEventListener('touchstart', event => {
   const touch = event.touches[0];
   startTouch = event.touches.length === 1 && event.target === image
