@@ -812,7 +812,55 @@ main > #kontakty{
 }
 @keyframes gallery-direction{50%{translate:var(--gallery-nudge,0) 0}}
 </style>
-<style id="project-title-lines">#seychas-v-rabote .work-card-body > h3{white-space:pre-line}</style><style id="project-navigation">
+<style id="project-title-lines">#seychas-v-rabote .work-card-body > h3{white-space:pre-line}</style><style id="desktop-photo-viewer">
+@media (min-width: 761px) {
+  #work-lightbox {
+    width: max-content;
+    max-width: 94vw;
+    padding: 0 54px;
+    overflow: hidden;
+  }
+  #work-lightbox > img {
+    width: auto;
+    height: auto;
+    max-width: min(1000px, calc(94vw - 108px));
+    max-height: 90dvh;
+  }
+  #work-lightbox .work-lightbox-close { right: 5px; }
+  #work-lightbox .work-lightbox-nav button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    border: 0;
+  }
+  #work-lightbox .work-lightbox-nav button:hover { background: var(--mist); }
+  #work-lightbox [data-photo-prev] { left: 5px; }
+  #work-lightbox [data-photo-next] { right: 5px; }
+  #work-lightbox .work-lightbox-nav button::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border: solid currentColor;
+    border-width: 0 3px 3px 0;
+    transform: rotate(-45deg);
+  }
+  #work-lightbox .work-lightbox-nav [data-photo-prev]::before { transform: rotate(135deg); }
+  #work-lightbox .work-lightbox-nav span {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: #fffffff0;
+    pointer-events: none;
+  }
+}
+</style>
+<style id="project-navigation">
 #current-work-feed { position: relative; grid-template-columns: minmax(0, 1fr); }
 #current-work-feed .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #current-work-feed .work-card[hidden] { display: none; }
@@ -1662,7 +1710,7 @@ dialog.addEventListener('pointerdown',event=>{backdropPress=event.target===dialo
 dialog.addEventListener('click',event=>{if(backdropPress&&event.target===dialog&&outside(event))dialog.close();backdropPress=false;});
 dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
 })();</script>
-<dialog id="work-lightbox" aria-label="Просмотр фотографии"><button type="button" class="work-lightbox-close" aria-label="Закрыть фотографию">×</button><img alt=""><div class="work-lightbox-nav"><button type="button" data-photo-prev aria-label="Предыдущее фото">←</button><span aria-live="polite"></span><button type="button" data-photo-next aria-label="Следующее фото">→</button></div></dialog>
+<dialog id="work-lightbox" aria-label="Просмотр фотографии"><button type="button" class="work-lightbox-close" aria-label="Закрыть фотографию">×</button><img alt=""><div class="work-lightbox-nav"><button type="button" data-photo-prev aria-label="Предыдущее фото"></button><span aria-live="polite"></span><button type="button" data-photo-next aria-label="Следующее фото"></button></div></dialog>
 <script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger,thumbs;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;thumbs?.highlight(index);}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;thumbs?.filmstrip.remove();thumbs=links.length>1?createPhotoFilmstrip(links.map(item=>item.querySelector("img")),selected=>{index=selected;show();}):null;if(thumbs)modal.append(thumbs.filmstrip);show();modal.showModal();thumbs?.highlight(index);document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
 modal.addEventListener('touchstart', event => {
   const touch = event.touches[0];
