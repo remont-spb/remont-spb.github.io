@@ -1304,6 +1304,15 @@ main > #kontakty{
 </style>
 <style id="copy-hierarchy">
 #main .copy-detail { color: var(--muted); font-size: .84em; }
+@media (max-width: 760px) {
+  #main :is(.price-disclaimer, .photo-estimate-lead) > .copy-detail {
+    display: block;
+    margin-top: 4px;
+    text-indent: 1em;
+    font-size: .76em;
+    line-height: 1.45;
+  }
+}
 #main :is(.photo-estimate-steps strong,.adv-list h3,.condition h3) { font-weight: 800; }
 #main :is(.photo-estimate-steps,.adv-list,.condition) p {
   margin-top: 3px;
