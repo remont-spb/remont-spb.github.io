@@ -1332,6 +1332,27 @@ main > #kontakty{
   #main #ocenka-po-foto .photo-estimate-steps strong { font-size: clamp(13px, 1.4vw, 16px); }
 }
 </style>
+<style id="mobile-preview-layout">
+@media(max-width:760px){
+  #main > section:not(.hero) h2 { font-size:clamp(23px,6.1vw,30px); letter-spacing:-.035em; }
+  #main > :is(.section,.about) { padding-block:22px; }
+  #current-work-feed { --mobile-project-photo-height:clamp(220px,41svh,360px); }
+  #current-work-feed .work-card { margin-inline:20px; }
+  #current-work-feed .work-card-body { padding:13px; }
+  #o-nas .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  #o-nas .stat-crew { min-height:0; aspect-ratio:4/5; padding:10px; }
+  #main #vybor-resheniy .brief-photo-banner {
+    padding:14px; min-height:183px;
+    background:linear-gradient(90deg,#f7ecde 31%,#f7ecdec9 49%,transparent 77%),
+      url('img/brief-renovation-phone-v2.jpg') right center / auto 100% no-repeat #f7ecde;
+  }
+  #main #vybor-resheniy .brief-photo-banner h2,
+  #main #vybor-resheniy .brief-photo-banner .brief-lead { max-width:58%; }
+  #main #vybor-resheniy .brief-photo-banner h2 { font-size:clamp(19px,5.25vw,25px); }
+  #main #vybor-resheniy .brief-photo-banner .brief-lead { font-size:12px; }
+  #main #vybor-resheniy .brief-question-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
