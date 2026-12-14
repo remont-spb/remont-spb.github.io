@@ -1314,6 +1314,22 @@ main > #kontakty{
 #main :is(.adv-list,.condition) h3 { margin-bottom: 0; }
 #main #o-nas .about-text p + p { margin-top: .75em; }
 </style>
+<style id="steps-and-conditions-layout">
+#main #ocenka-po-foto .photo-estimate-steps li { gap: 8px; }
+#main #ocenka-po-foto .photo-estimate-steps li > span { width: 30px; height: 30px; }
+#main #ocenka-po-foto .photo-estimate-steps strong { font-size: 15px; line-height: 1.25; }
+@media (min-width: 761px) {
+  #main #ocenka-po-foto .photo-estimate-steps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 12px;
+  }
+  #main #usloviya .condition { padding-inline: 14px; }
+  #main #usloviya .condition .circle { position: static; margin: 0 0 12px; }
+}
+@media (min-width: 980px) {
+  #main #ocenka-po-foto .photo-estimate-steps strong { white-space: nowrap; }
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
