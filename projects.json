@@ -89,7 +89,7 @@
           "alt": "Гостиная с белым диваном и подвесными светильниками"
         }
       ],
-      "videos": [],
+      "videos": [{"src": "img/dreamline/video.mov", "poster": "img/dreamline/01.jpg", "title": "Видео ремонта в ЖК «Дримлайн»"}],
       "carouselPhotoLimit": 5
     }
   ]
