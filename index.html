@@ -877,6 +877,48 @@ main > #kontakty{
     pointer-events: none;
   }
   #work-lightbox .work-lightbox-nav button { display: none; }
+  #work-lightbox:has(.photo-filmstrip) .work-lightbox-nav { bottom: 66px; }
+  .photo-filmstrip {
+    position: absolute;
+    z-index: 1;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    width: max-content;
+    max-width: min(calc(100% - 20px), 168px);
+    padding: 4px;
+    border-radius: 9px;
+    background: #14263de8;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .photo-filmstrip button {
+    flex: 0 0 50px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    overflow: hidden;
+    background: transparent;
+    opacity: .7;
+    cursor: pointer;
+  }
+  .photo-filmstrip button[aria-current="true"],
+  .photo-filmstrip button:focus-visible { border-color: white; opacity: 1; }
+  .photo-filmstrip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-filmstrip { scroll-behavior: smooth; }
+    .photo-filmstrip button { transition: opacity .25s, border-color .25s; }
+    .photo-filmstrip button[aria-current="true"] { animation: filmstrip-current .5s ease-out; }
+  }
+}
+.photo-filmstrip { display: none; }
+@media (max-width: 760px) { .photo-filmstrip { display: flex; } }
+@keyframes filmstrip-current {
+  from { transform: scale(.88); }
+  to { transform: scale(1); }
 
 }
 </style>
@@ -1364,6 +1406,33 @@ main > #kontakty{
   dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
 })();
 </script>
+<script>const createPhotoFilmstrip = (photos, select) => {
+  const filmstrip = document.createElement('div');
+  filmstrip.className = 'photo-filmstrip';
+  filmstrip.setAttribute('role', 'group');
+  filmstrip.setAttribute('aria-label', 'Миниатюры фотографий');
+  const buttons = photos.map((photo, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Фото ' + (index + 1));
+    const thumbnail = document.createElement('img');
+    thumbnail.src = photo.src;
+    thumbnail.alt = '';
+    thumbnail.loading = 'lazy';
+    button.append(thumbnail);
+    button.addEventListener('click', () => select(index));
+    filmstrip.append(button);
+    return button;
+  });
+  return {
+    filmstrip,
+    highlight(index) {
+      buttons.forEach((button, i) => button.setAttribute('aria-current', String(i === index)));
+      const active = buttons[index];
+      if (active) filmstrip.scrollLeft = active.offsetLeft - (filmstrip.clientWidth - active.offsetWidth) / 2;
+    }
+  };
+};</script>
 <script>/* Public, approved updates only. The chat connector runs separately on a server. */
 (()=>{
   'use strict';
@@ -1481,17 +1550,22 @@ main > #kontakty{
             }
             const prev = arrow('Предыдущий кадр',-1), next = arrow('Следующий кадр',1);
             const count = element('span','album-overlay-count');
+            const photoSlides = [...strip.children].filter(slide => slide.matches('.album-photo'));
+            const thumbs = photoSlides.length > 1 ? createPhotoFilmstrip(
+              photoSlides.map(slide => slide.querySelector('img')),
+              index => strip.scrollTo({left: photoSlides[index].offsetLeft, behavior: 'instant'})
+            ) : null;
             let current = -1;
             function update() {
               const index = Math.round(strip.scrollLeft / (strip.clientWidth || 1));
               if (index === current) return;
               if (current >= 0) strip.children[current]?.querySelector('video')?.pause();
               current = index;
+              thumbs?.highlight(photoSlides.indexOf(strip.children[index]));
               count.textContent = (index + 1) + ' / ' + items.length;
               prev.disabled = index === 0;
               next.disabled = index === items.length - 1;
             }
-            const photoSlides=[...strip.children].filter(slide=>slide.matches('.album-photo'));
             albums.set(card,()=>{
               if(photoSlides.length<2)return;
               const index=photoSlides.indexOf(strip.children[Math.round(strip.scrollLeft/(strip.clientWidth||1))]);
@@ -1501,6 +1575,7 @@ main > #kontakty{
             strip.addEventListener('scroll',update,{passive:true});
             const stage = element('div','album-stage');
             stage.append(strip);
+            if (thumbs) stage.append(thumbs.filmstrip);
             if (items.length > 1) stage.append(prev, next, count);
             album.append(stage);
             cover.replaceWith(album);
@@ -1588,7 +1663,7 @@ dialog.addEventListener('click',event=>{if(backdropPress&&event.target===dialog&
 dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
 })();</script>
 <dialog id="work-lightbox" aria-label="Просмотр фотографии"><button type="button" class="work-lightbox-close" aria-label="Закрыть фотографию">×</button><img alt=""><div class="work-lightbox-nav"><button type="button" data-photo-prev aria-label="Предыдущее фото">←</button><span aria-live="polite"></span><button type="button" data-photo-next aria-label="Следующее фото">→</button></div></dialog>
-<script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;show();modal.showModal();document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
+<script>(()=>{const modal=document.getElementById('work-lightbox'),image=modal.querySelector('img'),count=modal.querySelector('span');let links=[],index=0,trigger,thumbs;function show(){image.src=links[index].href;image.alt=links[index].querySelector('img').alt;count.textContent=(index+1)+' / '+links.length;thumbs?.highlight(index);}document.addEventListener('click',e=>{const link=e.target.closest('.work-photo');if(!link)return;e.preventDefault();links=Array.from(link.closest('.work-gallery-grid').querySelectorAll('.work-photo'));index=links.indexOf(link);trigger=link;thumbs?.filmstrip.remove();thumbs=links.length>1?createPhotoFilmstrip(links.map(item=>item.querySelector("img")),selected=>{index=selected;show();}):null;if(thumbs)modal.append(thumbs.filmstrip);show();modal.showModal();thumbs?.highlight(index);document.body.style.overflow='hidden';});modal.querySelector('.work-lightbox-close').onclick=()=>modal.close();modal.querySelector('[data-photo-prev]').onclick=()=>{index=(index+links.length-1)%links.length;show();};modal.querySelector('[data-photo-next]').onclick=()=>{index=(index+1)%links.length;show();};let startTouch = null;
 modal.addEventListener('touchstart', event => {
   const touch = event.touches[0];
   startTouch = event.touches.length === 1 && event.target === image
