@@ -1364,7 +1364,10 @@ main > #kontakty{
 <style id="project-video-viewer-style">
 .work-video-open { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--ink); cursor: pointer; }
 .work-video-open > img { display: block; width: 100%; }
-.work-video-play { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #14263de8; color: white; font-size: 23px; }
+.work-video-play { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #14263d73; border: 2px solid white; color: white; }
+.work-video-play::before { content: ""; width: 20px; height: 22px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateX(2px); }
+.work-video-open > .carousel-video-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.work-video-open > .carousel-video-preview.is-playing { opacity: 1; }
 #project-video-viewer { box-sizing: border-box; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: white; }
 #project-video-viewer > video { display: block; width: 100%; height: 100%; object-fit: contain; }
 #project-video-viewer .work-lightbox-close { z-index: 1; background: #14263de8; color: white; border-radius: 50%; }
@@ -1552,6 +1555,7 @@ main > #kontakty{
   const albums=new WeakMap();
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const photoDuration=1500, photosPerProject=2;
+  let activePreview=null;
   let inView=false, nextTick=0;
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;nextTick=0;},{threshold:.35}).observe(feed);
   feed.addEventListener('pointerdown',()=>{nextTick=performance.now()+5000;});
@@ -1559,8 +1563,16 @@ main > #kontakty{
     if(!inView||document.hidden||reducedMotion.matches||feed.matches(':focus-within')||
        feed.querySelector('.work-card:not([hidden]) details[open]')||
        document.querySelector('dialog[open]')){
+      activePreview?.pause();
+      activePreview=null;
       nextTick=0;
       return;
+    }
+    const preview=feed.querySelector('.work-card:not([hidden]) .album-strip > [data-active-slide] video');
+    if(preview!==activePreview){
+      activePreview?.pause();
+      activePreview=preview;
+      activePreview?.play().catch(() => {});
     }
     const now=performance.now();
     if(!nextTick)nextTick=now+photoDuration;
@@ -1636,7 +1648,7 @@ main > #kontakty{
               poster.alt = '';
               poster.loading = 'lazy';
               poster.src = imageURL(video.poster) || imageURL(p.image);
-              button.append(poster, element('span', 'work-video-play', '▶'));
+              button.append(poster, element('span', 'work-video-play'));
               figure.append(button, element('figcaption', '', title));
               gallery.append(figure);
             });
@@ -1651,15 +1663,28 @@ main > #kontakty{
             const strip = element('div','album-strip');
             strip.setAttribute('aria-label','Фото и видео объекта');
             strip.tabIndex = 0;
-            const items = [...gallery.querySelectorAll('.work-photo,.work-video')];
+            const items = [...gallery.querySelectorAll('.work-photo')];
             if(Number.isInteger(p.carouselPhotoLimit) && p.carouselPhotoLimit > 0){
               items.splice(p.carouselPhotoLimit);
             }
+            items.push(...gallery.querySelectorAll('.work-video'));
             items.forEach(item => {
               const slide = item.cloneNode(true);
               if (slide.matches('.work-photo')) {
                 slide.className = 'album-photo';
                 slide.addEventListener('click', event => { event.preventDefault(); item.click(); });
+              }
+              else {
+                const button=slide.querySelector('.work-video-open');
+                const preview=element('video','carousel-video-preview');
+                preview.src=button.dataset.videoSrc;
+                preview.muted=true;
+                preview.defaultMuted=true;
+                preview.playsInline=true;
+                preview.preload='metadata';
+                preview.setAttribute('aria-hidden','true');
+                preview.addEventListener('playing',()=>preview.classList.add('is-playing'));
+                button.prepend(preview);
               }
               strip.append(slide);
             });
@@ -1672,22 +1697,22 @@ main > #kontakty{
             }
             const prev = arrow('Предыдущий кадр',-1), next = arrow('Следующий кадр',1);
             const count = element('span','album-overlay-count');
-            const photoSlides = [...strip.children].filter(slide => slide.matches('.album-photo'));
             let current = -1;
             function update() {
               const index = Math.round(strip.scrollLeft / (strip.clientWidth || 1));
               if (index === current) return;
               if (current >= 0) strip.children[current]?.querySelector('video')?.pause();
+              strip.children[current]?.removeAttribute('data-active-slide');
               current = index;
+              strip.children[index]?.setAttribute('data-active-slide','');
               count.textContent = (index + 1) + ' / ' + items.length;
               prev.disabled = index === 0;
               next.disabled = index === items.length - 1;
             }
             albums.set(card,()=>{
-              if(photoSlides.length<2)return;
-              const index=photoSlides.indexOf(strip.children[Math.round(strip.scrollLeft/(strip.clientWidth||1))]);
-              const slide=photoSlides[(index+1)%photoSlides.length];
-              strip.scrollTo({left:[...strip.children].indexOf(slide)*strip.clientWidth,behavior:'instant'});
+              if(items.length<2)return;
+              const index=Math.round(strip.scrollLeft/(strip.clientWidth||1));
+              strip.scrollTo({left:((index+1)%items.length)*strip.clientWidth,behavior:'instant'});
             });
             strip.addEventListener('scroll',update,{passive:true});
             const stage = element('div','album-stage');
@@ -1792,6 +1817,7 @@ dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
     if (!button) return;
     trigger = button;
     player.src = button.dataset.videoSrc;
+    player.muted = false;
     viewer.showModal();
     viewer.requestFullscreen?.().catch(() => {});
     player.play().catch(() => {});
